@@ -1,10 +1,12 @@
 import random
 
-width = 5
-height = 5
+
+width = 20
+height = 20
 perfect = False
 entry = (0, 1)
 exit_point = (16, 4)
+
 
 class Cell:
     def __init__(self) -> None:
@@ -32,7 +34,6 @@ class Cell:
             total_value += value_west
         return format(total_value, "X")
     
-
 
 def is_inside(width, height, row, col) -> bool:
     if row >= 0 and row < height and col >= 0 and col < width:
@@ -167,6 +168,7 @@ def imperfect_maze(width: int, height: int, grid: list[list[Cell]]) -> None:
         for cell in row:
             curr_cell = grid[curr_row][curr_col]
             next_col = curr_col + 1
+            prev_col = curr_col - 1
             if is_inside(width, height, curr_row, next_col) is True:
                 next_cell = grid[curr_row][next_col]
             else: 
@@ -175,7 +177,7 @@ def imperfect_maze(width: int, height: int, grid: list[list[Cell]]) -> None:
                 and curr_cell.blocked is False 
                 and curr_cell.east is True
             ):
-                if random.random() < 0.30:
+                if random.random() < 0.50 and curr_cell.west is True:
                     wall_removal(curr_row, curr_col, curr_row, next_col, grid)
             curr_col = next_col
         curr_row += 1
@@ -193,13 +195,49 @@ def imperfect_maze(width: int, height: int, grid: list[list[Cell]]) -> None:
                 and curr_cell.blocked is False 
                 and curr_cell.south is True
             ):
-                if random.random() < 0.30:
+                if random.random() < 0.50 and curr_cell.north is True:
                     wall_removal(curr_row, curr_col, next_row, curr_col, grid)
             curr_row = next_row
         curr_col += 1
         curr_row = 0
+
+
+def dead_end_removal(width, height, grid: list[list[Cell]]):
+    curr_row, curr_col = (0, 0)
+    for row in grid:
+        for cell in row:
+            cell.visited = False
+    for row in grid:
+        for cell in row:
+            wall_count = 0
+            next_col = curr_col + 1
+            if is_inside(width, height, curr_row, curr_col):
+                curr_cell = grid[curr_row][curr_col]
+                if curr_cell.north is True:
+                    wall_count += 1
+                if curr_cell.east is True:
+                    wall_count += 1
+                if curr_cell.south is True:
+                    wall_count += 1
+                if curr_cell.west is True:
+                    wall_count += 1
+                if wall_count == 3:
+                        neighbors = check_neighbors(width, height, curr_row, curr_col, grid)
+                        if neighbors != []:
+                            neighbor = random.choice(neighbors)
+                            next_row, neighbor_col = neighbor
+                            wall_removal(curr_row, curr_col, next_row, neighbor_col, grid)
+                        else:
+                            continue
+            else:
+                continue
+            curr_col = next_col
+        curr_row += 1
+        curr_col = 0 
+
        
-def create_output(entry, exit_point, grid):
+def create_output(entry: tuple[int, int], exit_point: tuple[int, int],
+                  grid: list[list[Cell]]):
     hexa_list = []
     for row in grid:
         hex_value = ""
@@ -207,12 +245,12 @@ def create_output(entry, exit_point, grid):
             hex_value += cell.hex_output()
         hex_value += "\n"
         hexa_list.append(hex_value)
+    file_entry = f"\n{entry[0]},{entry[1]}\n"
+    file_exit = f"{exit_point[0]},{exit_point[1]}\n"
     with open("maze.txt", "w") as file:
         file.writelines(hexa_list)
-        file.write("\n")
-        file.write(str(entry))
-        file.write("\n")
-        file.write(str(exit_point))
+        file.write(file_entry)
+        file.write(file_exit)
         
 
 """
@@ -291,6 +329,6 @@ if __name__ == "__main__":
     maze_generator(width, height, grid)
     if perfect is False:
         imperfect_maze(width, height, grid)
+        dead_end_removal(width, height, grid)
     display_maze(grid, width, height)
     create_output(entry, exit_point, grid)
-
