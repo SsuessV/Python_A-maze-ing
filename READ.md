@@ -16,7 +16,7 @@ The project focuses on algorithm design, object-oriented programming, file parsi
 
 This project was developed by:
 
-- Drucilla Tricia Calore (drcalore) its just what ai generated so edit the list as u go
+- Drucilla Tricia Calore (drcalore)
   - Implemented configuration file parsing and validation.
   - Designed the `Cell` class and maze data representation.
   - Implemented the two-dimensional grid initialization.
@@ -26,7 +26,7 @@ This project was developed by:
   - Performed testing, debugging, and integration.
 
 - Su Jung Youn (suyoun)
-  - Implemented [responsibility].
+  - Implemented README, Makefile.
   - Developed [responsibility].
   - Implemented [responsibility].
   - Worked on maze visualization and user interaction.
@@ -44,25 +44,42 @@ This project was developed by:
 
 ### Compilation
 
-To install the required dependencies, run:
+**Install dependencies**  
+To install the required dependencies listed in requirements.txt, run:
 
 ```bash
 make install
 ```
 
-To run the project:
+**Run the project**  
+To execute the maze generator, run:
 
 ```bash
 make run
 ```
 
-To run code quality checks:
+**Debug the project**  
+To launch the Python debugger (pdb) and debug the maze generator, run:
+
+```bash
+make debug
+```
+
+**Run code quality checks**  
+To check code style using Flake8 and type consistency using Mypy, run:
 
 ```bash
 make lint
 ```
 
-To remove temporary files and Python caches:
+To run stricter code quality and type checks using Flake8 and Mypy's strict mode, run:
+
+```bash
+make lint-strict
+```
+
+**Clean generated files**  
+To remove Python cache directories (__pycache__) and the Mypy cache (.mypy_cache), run:
 
 ```bash
 make clean
