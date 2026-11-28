@@ -90,7 +90,7 @@ make clean
 Run the maze generator by providing a configuration file:
 
 ```bash
-python3 a_maze_ing.py config.txt
+python3 maze_generator.py config.txt
 ```
 
 The program reads the configuration file, validates the parameters, generates the maze, calculates the shortest path, and writes the resulting maze to the specified output file.
