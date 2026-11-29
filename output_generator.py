@@ -1,4 +1,4 @@
-def create_output(entry, exit_point, grid):
+def create_output(entry, exit_point, grid, output_file):
     hexa_list = []
     for row in grid:
         hex_value = ""
@@ -6,7 +6,7 @@ def create_output(entry, exit_point, grid):
             hex_value += cell.hex_output()
         hex_value += "\n"
         hexa_list.append(hex_value)
-    with open("maze.txt", "w") as file:
+    with open(output_file, "w") as file:
         file.writelines(hexa_list)
         file.write("\n")
         file.write(str(entry))

@@ -1,5 +1,6 @@
 import random
-
+#when u read, the read file gets stored into 1 string
+#process each line and then return dict of key=value pairs
 def string_to_dict(content: str) -> dict:
 	pairs = {}
 
@@ -8,7 +9,7 @@ def string_to_dict(content: str) -> dict:
 		pairs[key] = value
 
 	return pairs
-
+#in the keyvalue pairs u convert the values into int
 def convert_values(pairs: dict) -> dict:
 	converted_pairs = {}
 
@@ -35,21 +36,23 @@ def convert_values(pairs: dict) -> dict:
 			int_x = int(str_x)
 			int_y = int(str_y)
 			converted_pairs[key] = (int_x, int_y)
-
+#handle these two keys
 		elif key == "OUTPUT_FILE"
 
-		elif key == "PERFECT=True"
-
-		elif key == "PERFECT=False"
-
-
-def main():
-	with open("config.txt", "r") as file:
+		elif key == "PERFECT":
+			if == True:
+			elif == False:
+	
+	return converted_pairs
+#u call all the above functions into this
+def parse_config(filename) -> dict:
+	with open(filename, "r") as file:
 		content = file.read()
 
 	pair = string_to_dict(content)
-	convert_values(pair)
+	config = convert_values(pair)
 
+	return config
 
 if __name__ == "__main__":
-    main()
+    config = parse_config("config.txt")

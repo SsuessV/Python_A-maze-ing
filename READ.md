@@ -17,25 +17,18 @@ The project focuses on algorithm design, object-oriented programming, file parsi
 This project was developed by:
 
 - Drucilla Tricia Calore (drcalore)
-  - Implemented configuration file parsing and validation.
-  - Designed the `Cell` class and maze data representation.
-  - Implemented the two-dimensional grid initialization.
-  - Developed maze generation logic and cell connectivity.
+  - Designed and implemented the Cell class and maze data representation.
+  - Implemented two-dimensional grid initialization.
+  - Developed the maze-generation algorithm and cell connectivity logic.
   - Implemented hexadecimal encoding and maze output generation.
-  - Wrote README documentation with the help of AI.
   - Performed testing, debugging, and integration.
 
 - Su Jung Youn (suyoun)
-  - Implemented README, Makefile.
-  - Developed [responsibility].
-  - Implemented [responsibility].
+  - Implemented configuration file parsing, data type conversion, and input validation.
   - Worked on maze visualization and user interaction.
-  - Performed testing, debugging, and integration.
-  - Designed the `Cell` class and maze data representation.
-  - Implemented the two-dimensional grid initialization.
-  - Developed maze generation logic and cell connectivity.
-  - Implemented hexadecimal encoding and maze output generation.
-  - Wrote README documentation with the help of AI.
+  - Integrated the configuration parser with the maze-generation logic.
+  - Contributed to merging both parts into the final program.
+  - Wrote and maintained the README, Makefile documentation with AI assistance.
   - Performed testing, debugging, and integration.
 
 ---
@@ -210,7 +203,7 @@ The Growing Tree algorithm generates a maze by maintaining a list of active cell
 
 The way cells are selected from the active list influences the structure of the generated maze.
 
-#### 2. Randomized Prim's Algorithm**
+#### 2. Randomized Prim's Algorithm
 
 Randomized Prim's algorithm generates a maze using a frontier list containing unvisited cells adjacent to the visited area.
 

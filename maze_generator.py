@@ -213,35 +213,9 @@ def final_path(path_coords: dict, entry, exit_pointi, grid) -> list:
     return path
 """
 
-#made by chatgpt for visualization
-def display_maze(grid: list[list[Cell]], width: int, height: int) -> None:
-    for row in range(height):
-        # Print north walls
-        top = ""
-        for col in range(width):
-            cell = grid[row][col]
-            top += "+---" if cell.north else "+   "
-        print(top + "+")
-
-        # Print west/east walls
-        middle = ""
-        for col in range(width):
-            cell = grid[row][col]
-            middle += "|" if cell.west else " "
-            middle += "###" if cell.blocked else "   "
-
-        middle += "|" if grid[row][width - 1].east else " "
-        print(middle)
-
-    # Print bottom walls
-    bottom = ""
-    for col in range(width):
-        cell = grid[height - 1][col]
-        bottom += "+---" if cell.south else "+   "
-    print(bottom + "+")
-
-
 if __name__ == "__main__":
+
+    config = parse_
     grid = create_grid(width, height)
     forty_two(grid)
     maze_generator(width, height, grid)
