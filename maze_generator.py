@@ -125,11 +125,7 @@ def forty_two(grid: list[list[Cell]]) -> None:
         next_cell = grid[start_row][next_col]
         next_cell.blocked = True
         start_col_four = next_col
-    start_row = int((height - 5) / 2)
-    start_col_four = int((width - 7) / 2) + 2
-    start_cell_four = grid[start_row][start_col_four]
-    start_cell_four.blocked = True
-    for cell in range(4):
+    for cell in range(2):
         next_row = start_row + 1
         next_cell = grid[next_row][start_col_four]
         next_cell.blocked = True        
@@ -202,40 +198,70 @@ def imperfect_maze(width: int, height: int, grid: list[list[Cell]]) -> None:
         curr_row = 0
 
 
-def dead_end_removal(width, height, grid: list[list[Cell]]):
-    curr_row, curr_col = (0, 0)
+def find_dead_end(row: int, col: int, grid: list[list[Cell]]) -> tuple[int, int] | None:
+    wall_count = 0
+    cell = grid[row][col]
+    if cell.blocked is True:
+        return None
+    if cell.north is True:
+        wall_count += 1
+    if cell.east is True:
+        wall_count += 1
+    if cell.south is True:
+        wall_count += 1
+    if cell.west is True:
+        wall_count += 1
+    if wall_count == 3:
+        return (row, col)
+    return None
+
+
+def check_dead_end_neighbors(width:int, height: int, row: int, 
+                    col: int, grid: list[list[Cell]]) -> list[tuple[int, int]]:
+    curr_cell = grid[row][col]
+    neighbors = check_neighbors(width, height, row, col, grid)
+    valid_neighbors = []
+    for neighbor in neighbors:
+        neighbor_row, neighbor_col = neighbor
+        wall_closed = False
+        if neighbor_row < row:
+            wall_closed = curr_cell.north
+        elif neighbor_row > row:
+            wall_closed = curr_cell.south
+        elif neighbor_col < col:
+            wall_closed = curr_cell.west
+        elif neighbor_col > col:
+            wall_closed = curr_cell.east
+        if wall_closed is True:
+            valid_neighbors.append(neighbor)
+    return valid_neighbors
+
+
+def dead_end_removal(width: int, height: int, grid: list[list[Cell]]):
+    dead_ends = []
+    curr_row = 0
+    for row in grid:
+        curr_col = 0
+        for cell in row:
+            if find_dead_end(curr_row, curr_col, grid) is not None:
+                dead_ends.append((curr_row, curr_col))
+            curr_col += 1
+        curr_row += 1
     for row in grid:
         for cell in row:
             cell.visited = False
-    for row in grid:
-        for cell in row:
-            wall_count = 0
-            next_col = curr_col + 1
-            if is_inside(width, height, curr_row, curr_col):
-                curr_cell = grid[curr_row][curr_col]
-                if curr_cell.north is True:
-                    wall_count += 1
-                if curr_cell.east is True:
-                    wall_count += 1
-                if curr_cell.south is True:
-                    wall_count += 1
-                if curr_cell.west is True:
-                    wall_count += 1
-                if wall_count == 3:
-                        neighbors = check_neighbors(width, height, curr_row, curr_col, grid)
-                        if neighbors != []:
-                            neighbor = random.choice(neighbors)
-                            next_row, neighbor_col = neighbor
-                            wall_removal(curr_row, curr_col, next_row, neighbor_col, grid)
-                        else:
-                            continue
-            else:
-                continue
-            curr_col = next_col
-        curr_row += 1
-        curr_col = 0 
+    for cell in dead_ends:
+        curr_row, curr_col = cell
+        if find_dead_end(curr_row, curr_col, grid) is not None:
+            neighbors = check_dead_end_neighbors(width, height, curr_row, curr_col, grid)
+            if neighbors != []:
+                neighbor = random.choice(neighbors)
+                next_row, next_col = neighbor
+                wall_removal(curr_row, curr_col, next_row, next_col, grid)
+        else:
+            continue
+    
 
-       
 def create_output(entry: tuple[int, int], exit_point: tuple[int, int],
                   grid: list[list[Cell]]):
     hexa_list = []
@@ -253,47 +279,12 @@ def create_output(entry: tuple[int, int], exit_point: tuple[int, int],
         file.write(file_exit)
         
 
-"""
-def find_path(grid: list[list[Cell]], entry: tuple[int, int],
-              exit_point: tuple[int, int]) -> dict:
-    for row in grid:
-        for cell in row:
-            cell.visited = False
-    queue = []
-    curr_row,curr_col = entry
-    curr_cell = grid[curr_row][curr_col]
-    curr_cell.visited = True
-    queue.append(entry)
-    previous = {}
-    while queue != []:
-        curr_row,curr_col = queue[0]
-        if (curr_row, curr_col) == exit_point:
-            break
-        queue.pop(0)
-        neighbors = check_neighbors(curr_row, curr_col, grid)
-        for neighbor in neighbors:
-            next_row, next_col = neighbor
-            next_cell = grid[next_row][next_col]
-            if next_cell.visited is False:
-                next_cell.visited = True
-                queue.append((next_row, next_col))
-                previous.update({(next_row, next_col): (curr_row, curr_col)})
-    return previous
+def find_path(grid: list[list[Cell]]) -> None:
 
-        
-def final_path(path_coords: dict, entry, exit_pointi, grid) -> list:
-    path = []
-    curr_cell = exit_point
-    while curr_cell != entry:
-        path.append(curr_cell)
-        curr_row, curr_col = curr_cell
-        cell = grid[curr_row][curr_col]
-        cell.path = True
-        curr_cell = path_coords[curr_cell]
-    path.append(entry)
-    path.reverse()
-    return path
-"""
+
+
+
+
 
 #made by chatgpt for visualization
 def display_maze(grid: list[list[Cell]], width: int, height: int) -> None:
