@@ -1,3 +1,6 @@
+#look into curses module
+import curses
+
 #made by chatgpt for visualization
 def display_maze(grid: list[list[Cell]], width: int, height: int) -> None:
     for row in range(height):
