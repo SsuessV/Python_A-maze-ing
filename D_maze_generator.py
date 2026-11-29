@@ -214,7 +214,7 @@ def final_path(path_coords: dict, entry, exit_pointi, grid) -> list:
 """
 
 if __name__ == "__main__":
-
+#connect my part with this and remove the hardcoded config vars
     config = parse_
     grid = create_grid(width, height)
     forty_two(grid)

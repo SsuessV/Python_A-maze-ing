@@ -6,7 +6,7 @@ def create_output(entry, exit_point, grid, output_file):
             hex_value += cell.hex_output()
         hex_value += "\n"
         hexa_list.append(hex_value)
-    with open(output_file, "w") as file:
+    with open(output_file, "w") as file:#change this so that my part is connected with this
         file.writelines(hexa_list)
         file.write("\n")
         file.write(str(entry))
