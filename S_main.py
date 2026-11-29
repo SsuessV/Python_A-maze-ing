@@ -1,0 +1,1 @@
+from maze_display import create_output
