@@ -1,7 +1,10 @@
 import random
-#when u read, the read file gets stored into 1 string
-#process each line and then return dict of key=value pairs
+
 def string_to_dict(content: str) -> dict:
+	"""Convert configuration text into a dictionary.
+
+    The content is received as a single string from file.read().
+    """
 	pairs = {}
 
 	for line in content.splitlines():
@@ -9,8 +12,10 @@ def string_to_dict(content: str) -> dict:
 		pairs[key] = value
 
 	return pairs
-#in the keyvalue pairs u convert the values into int
+
+
 def convert_values(pairs: dict) -> dict:
+	"""convert the values in dict pairs from string to int"""
 	converted_pairs = {}
 
 	for key, value in pairs.items():
@@ -44,8 +49,10 @@ def convert_values(pairs: dict) -> dict:
 			elif == False:
 	
 	return converted_pairs
-#u call all the above functions into this
+
+
 def parse_config(filename) -> dict:
+	"""Assemble all the above functions"""
 	with open(filename, "r") as file:
 		content = file.read()
 
