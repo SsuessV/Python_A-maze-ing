@@ -20,27 +20,16 @@ def convert_values(pairs: dict) -> dict:
 
 	for key, value in pairs.items():
 
-		if key == "WIDTH":
-			int_wid = int(value)
-			converted_pairs[key] = int_wid
+		if key in ("WIDTH", "HEIGHT"):
+			converted_pairs[key] = int(value)
 
-		elif key == "HEIGHT":
-			int_hei = int(value)
-			converted_pairs[key] = int_hei
-
-		elif key == "ENTRY":
+		elif key in ("ENTRY", "EXIT"):
 			split_coord = value.split(",")
 			str_x, str_y = split_coord
 			int_x = int(str_x)
 			int_y = int(str_y)
 			converted_pairs[key] = (int_x, int_y)
 
-		elif key == "EXIT":
-			split_coord = value.split(",")
-			str_x, str_y = split_coord
-			int_x = int(str_x)
-			int_y = int(str_y)
-			converted_pairs[key] = (int_x, int_y)
 #handle these two keys
 		elif key == "OUTPUT_FILE"
 
