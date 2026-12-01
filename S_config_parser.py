@@ -31,7 +31,7 @@ def convert_values(pairs: dict) -> dict:
 			converted_pairs[key] = (int_x, int_y)
 
 #handle these two keys
-		elif key == "OUTPUT_FILE"
+		elif key == "OUTPUT_FILE":
 
 		elif key == "PERFECT":
 			if == True:

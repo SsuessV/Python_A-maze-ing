@@ -1,5 +1,6 @@
 from typing import Annotated
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field
+
 
 class MazeConfig(BaseModel):
     WIDTH: int = Field(ge=0)
