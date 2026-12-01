@@ -28,7 +28,7 @@ This project was developed by:
   - Worked on maze visualization and user interaction.
   - Integrated the configuration parser with the maze-generation logic.
   - Contributed to merging both parts into the final program.
-  - Wrote and maintained the README, Makefile documentation with AI assistance.
+  - Wrote and maintained the README, Makefile, LICENSE documentation with AI assistance.
   - Performed testing, debugging, and integration.
 
 ---
@@ -161,6 +161,8 @@ The output also contains:
 - Python documentation on random numbers: https://docs.python.org/3/library/random.html
 - Python documentation on `collections.deque`: https://docs.python.org/3/library/collections.html
 - Tutorials and explanations about Depth-First Search (DFS), Breadth-First Search (BFS), and maze generation algorithms.
+- Growing Tree Algorithm: https://weblog.jamisbuck.org/2011/1/27/maze-generation-growing-tree-algorithm# 
+- Python module09 project from 42 curriculum for understanding pydantic library and its usage and syntax.
 - Assistance and discussions with other 42 students.
 
 ### AI Usage

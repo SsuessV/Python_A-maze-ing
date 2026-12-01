@@ -21,12 +21,12 @@ def convert_values(pairs: dict) -> dict:
 	for key, value in pairs.items():
 
 		if key == "WIDTH":
-			int_val = int(value)
-			converted_pairs[key] = int_val
+			int_wid = int(value)
+			converted_pairs[key] = int_wid
 
 		elif key == "HEIGHT":
-			int_val = int(value)
-			converted_pairs[key] = int_val
+			int_hei = int(value)
+			converted_pairs[key] = int_hei
 
 		elif key == "ENTRY":
 			split_coord = value.split(",")
