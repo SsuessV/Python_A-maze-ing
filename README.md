@@ -16,7 +16,7 @@ The project focuses on algorithm design, object-oriented programming, file parsi
 
 This project was developed by:
 
-- Drucilla Tricia Calore (drcalore)
+- Drucilla Calore (drcalore)
   - Designed and implemented the Cell class and maze data representation.
   - Implemented two-dimensional grid initialization.
   - Developed the maze-generation algorithm and cell connectivity logic.
@@ -315,4 +315,6 @@ This project focuses on:
 
 ## License
 
-This project was developed as part of the 42 curriculum.
+This project is distributed under the MIT License, which permits reuse, modification, and redistribution, including commercial use, provided that the original copyright and license notices are retained.
+
+Refer to the LICENSE.md for the full license text.
