@@ -22,6 +22,7 @@ class MazeConfig(BaseModel):
     @model_validator(mode="after")
     def validate_maze(self) -> "MazeConfig":
         """Validate maze coordinates and entry/exit positions."""
+
         if self.ENTRY[0] >= self.WIDTH:
             raise ValueError("Entry X coordinate is outside the maze.")
 

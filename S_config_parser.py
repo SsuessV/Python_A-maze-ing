@@ -1,5 +1,5 @@
 import sys
-from config_validator import MazeConfig
+from S_config_validator import MazeConfig
 from pydantic import ValidationError
 
 
@@ -11,11 +11,14 @@ def string_to_dict(content: str) -> dict:
     pairs = {}
 
     for line in content.splitlines():
-        if not line.strip():
+
+        if line.strip() == "":
             continue
+
 
         if line.strip().startswith("#"):
             continue
+
 
         if "=" not in line:
             raise ValueError(f"Invalid configuration line: {line}")
@@ -50,6 +53,7 @@ def convert_values(pairs: dict) -> dict:
 
 def parse_config(filename) -> MazeConfig:
     """Assemble all the above functions"""
+
     try:
         with open(filename, "r") as file:
             content = file.read()
@@ -64,6 +68,7 @@ def parse_config(filename) -> MazeConfig:
     return MazeConfig(**config)
 
 if __name__ == "__main__":
+
     if len(sys.argv) != 2:
         print("Usage: python3 a_maze_ing.py <config_file>")
         sys.exit(1)
