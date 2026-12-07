@@ -1,54 +1,74 @@
-import random
+import sys
+from config_validator import MazeConfig
+from pydantic import ValidationError
+
 
 def string_to_dict(content: str) -> dict:
-	"""Convert configuration text into a dictionary.
+    """Convert configuration text into a dictionary.
 
     The content is received as a single string from file.read().
     """
-	pairs = {}
+    pairs = {}
 
-	for line in content.splitlines():
-		key, value = line.split("=")
-		pairs[key] = value
+    for line in content.splitlines():
+        if not line.strip():
+            continue
 
-	return pairs
+        if line.strip().startswith("#"):
+            continue
+
+        if "=" not in line:
+            raise ValueError(f"Invalid configuration line: {line}")
+
+        key, value = line.split("=", 1)
+        
+        pairs[key.strip()] = value.strip()
+
+    return pairs
 
 
 def convert_values(pairs: dict) -> dict:
-	"""convert the values in dict pairs from string to int"""
-	converted_pairs = {}
+    """convert the values in dict pairs(string) to int"""
+    converted_pairs = {}
 
-	for key, value in pairs.items():
+    for key, value in pairs.items():
 
-		if key in ("WIDTH", "HEIGHT"):
-			converted_pairs[key] = int(value)
+        if key in ("ENTRY", "EXIT"):
+            coordinates = value.split(",")
+            converted_pairs[key] = tuple(coordinates)
 
-		elif key in ("ENTRY", "EXIT"):
-			split_coord = value.split(",")
-			str_x, str_y = split_coord
-			int_x = int(str_x)
-			int_y = int(str_y)
-			converted_pairs[key] = (int_x, int_y)
+        else:
+            converted_pairs[key] = value
 
-#handle these two keys
-		elif key == "OUTPUT_FILE":
-
-		elif key == "PERFECT":
-			if == True:
-			elif == False:
-	
-	return converted_pairs
+    return converted_pairs
 
 
-def parse_config(filename) -> dict:
-	"""Assemble all the above functions"""
-	with open(filename, "r") as file:
-		content = file.read()
+def parse_config(filename) -> MazeConfig:
+    """Assemble all the above functions"""
+    try:
+        with open(filename, "r") as file:
+            content = file.read()
 
-	pair = string_to_dict(content)
-	config = convert_values(pair)
+    except FileNotFoundError:
+        print("Error: Configuration file not found.")
+        sys.exit(1)
 
-	return config
+    pairs= string_to_dict(content)
+    config = convert_values(pairs)
+
+    return MazeConfig(**config)
 
 if __name__ == "__main__":
-    config = parse_config("config.txt")
+    if len(sys.argv) != 2:
+        print("Usage: python3 a_maze_ing.py <config_file>")
+        sys.exit(1)
+    try:
+        config = parse_config(sys.argv[1])
+
+    except ValidationError as e:
+        print(f"Invalid configuration:\n{e}")
+        sys.exit(1)
+
+    except ValueError as e:
+        print(f"Configuration format error: {e}")
+        sys.exit(1)
