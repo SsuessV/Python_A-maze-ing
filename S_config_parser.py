@@ -21,8 +21,13 @@ def string_to_dict(content: str) -> dict:
             raise ValueError(f"Invalid configuration line: {line}")
 
         key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip()
+
+        if key in pairs:
+            raise ValueError(f"Duplicate key: {key}")
         
-        pairs[key.strip()] = value.strip()
+        pairs[key] = value
 
     return pairs
 
