@@ -181,6 +181,9 @@ def final_path(path_coords: dict, entry, exit_pointi, grid) -> list:
     return path
 """
 
+##have to have the check so that the entry and exit are not inside the 42 after generating the 
+3 x3 area check 
+
 if __name__ == "__main__":
 #connect my part with this and remove the hardcoded config vars
     config = parse_
