@@ -34,45 +34,11 @@ class Cell:
 
 
 def is_inside(width, height, row, col) -> bool:
+    """checks if the coordinate I want to check is inside the maze"""
     if row >= 0 and row < height and col >= 0 and col < width:
         return True
     else:
         return False
-
-
-def check_neighbors(width:int, height: int, row: int, 
-                    col: int, grid: list[list[Cell]]) -> list[tuple[int, int]]:
-    neighbors = []
-    directions = [(0, -1), (0, +1), (-1, 0), (+1, 0)]
-    for direction in directions:
-        neighbor_row = row + direction[0]
-        neighbor_col = col + direction[1]
-        if (
-            is_inside(width, height, neighbor_row, neighbor_col) 
-            and grid[neighbor_row][neighbor_col].visited is False
-            and grid[neighbor_row][neighbor_col].blocked is False
-        ):
-            neighbor_cell = grid[neighbor_row][neighbor_col]
-            neighbors.append((neighbor_row, neighbor_col))
-    return neighbors
-
-
-def wall_removal(curr_row: int, curr_col: int, next_row: int,
-                 next_col: int, grid: list[list[Cell]]) -> None:
-    curr_cell = grid[curr_row][curr_col]
-    next_cell = grid[next_row][next_col]
-    if next_row < curr_row:
-        curr_cell.north = False
-        next_cell.south = False
-    elif next_row > curr_row:
-        curr_cell.south = False
-        next_cell.north = False 
-    elif next_col < curr_col:
-        curr_cell.west = False
-        next_cell.east = False
-    elif next_col > curr_col:
-        curr_cell.east = False
-        next_cell.west = False
 
 
 def create_grid(width: int, height: int) -> list[list[Cell]]:
@@ -80,19 +46,72 @@ def create_grid(width: int, height: int) -> list[list[Cell]]:
     return grid
 
 
+def check_neighbors(width: int, height: int, row: int, 
+                    col: int, grid: list[list[Cell]]) -> list[tuple[int, int]]:
+    """checks the four neighbouring cells around a given cell 
+    and returns the coordinates of the neighbours that are
+    allowed to visit"""
+    neighbors = []
+
+    directions = [(0, -1), (0, +1), (-1, 0), (+1, 0)]
+
+    for direction in directions:
+        neighbor_row = row + direction[0]
+        neighbor_col = col + direction[1]
+    
+        if (
+            is_inside(width, height, neighbor_row, neighbor_col) 
+            and grid[neighbor_row][neighbor_col].visited is False
+            and grid[neighbor_row][neighbor_col].blocked is False
+        ):
+            neighbor_cell = grid[neighbor_row][neighbor_col]
+            neighbors.append((neighbor_row, neighbor_col))
+
+    return neighbors
+
+
+def wall_removal(curr_row: int, curr_col: int, next_row: int,
+                 next_col: int, grid: list[list[Cell]]) -> None:
+
+    curr_cell = grid[curr_row][curr_col]
+    next_cell = grid[next_row][next_col]
+
+    if next_row < curr_row:
+        curr_cell.north = False
+        next_cell.south = False
+
+    elif next_row > curr_row:
+        curr_cell.south = False
+        next_cell.north = False
+
+    elif next_col < curr_col:
+        curr_cell.west = False
+        next_cell.east = False
+
+    elif next_col > curr_col:
+        curr_cell.east = False
+        next_cell.west = False
+
+
 def maze_generator(width: int, height:int, grid: list[list[Cell]]) -> None:
+
     active = []
+
     curr_row = random.randrange(0, height)
     curr_col = random.randrange(0, width)
     active.append((curr_row, curr_col))
+
     curr_cell = grid[curr_row][curr_col]
     curr_cell.visited = True
+
     while active != []:
         curr_row, curr_col = active[-1]
         curr_cell = grid[curr_row][curr_col]
         neighbors = check_neighbors(width, height, curr_row, curr_col, grid)
+    
         if neighbors == []:
             active.pop()
+
         else:
             next_row, next_col = random.choice(neighbors)
             next_cell = grid[next_row][next_col]
@@ -103,6 +122,7 @@ def maze_generator(width: int, height:int, grid: list[list[Cell]]) -> None:
 
 def imperfect_maze(width: int, height: int, grid: list[list[Cell]]) -> None:
     curr_row, curr_col = (0, 0)
+
     for row in grid:
         for cell in row:
             curr_cell = grid[curr_row][curr_col]

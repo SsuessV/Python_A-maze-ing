@@ -11,7 +11,6 @@ def string_to_dict(content: str) -> dict:
     pairs = {}
 
     for line in content.splitlines():
-
         if line.strip() == "":
             continue
 
@@ -51,7 +50,7 @@ def convert_values(pairs: dict) -> dict:
     return converted_pairs
 
 
-def parse_config(filename) -> MazeConfig:
+def parse_config(filename: str) -> MazeConfig:
     """Assemble all the above functions"""
 
     try:
@@ -77,9 +76,9 @@ if __name__ == "__main__":
         config = parse_config(sys.argv[1])
 
     except ValidationError as e:
-        print(f"Invalid configuration:\n{e}")
+        print(f"Pydantic, invalid config error: {e}")
         sys.exit(1)
 
     except ValueError as e:
-        print(f"Configuration format error: {e}")
+        print(f"Parser error: {e}")
         sys.exit(1)
