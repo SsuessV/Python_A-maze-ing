@@ -40,7 +40,7 @@ def display_menu() -> str:
         if choice in ("1", "2", "3", "4"):
             return choice
         print("\n=====================================================")
-        print("Invalid choice.Please enter a number between 1 and 4.")
+        print("Invalid choice. Please enter a number between 1 and 4.")
 
 
 if __name__ == "__main__":

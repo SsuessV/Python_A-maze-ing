@@ -1,10 +1,5 @@
 import random
 
-width = 20
-height = 20
-perfect = True
-entry = (0, 1)
-exit_point = (16, 4)
 
 class Cell:
     def __init__(self) -> None:
@@ -159,7 +154,7 @@ def imperfect_maze(width: int, height: int, grid: list[list[Cell]]) -> None:
         curr_col += 1
         curr_row = 0
 
-def forty_two(grid: list[list[Cell]]) -> None:
+def forty_two(grid: list[list[Cell]], width: int, height: int) -> None:
     if height < 9 or width < 9:
         print("[WARNING] The given dimensions are too small "
               "to add the number '42' in the middle of the maze.")
@@ -265,18 +260,12 @@ def final_path(path_coords: dict, entry, exit_pointi, grid) -> list:
 
 def generate_new_maze(config) -> list[list[Cell]]:
     grid = create_grid(config.WIDTH, config.HEIGHT)
-    forty_two(grid)
+
+    forty_two(grid, config.WIDTH, config.HEIGHT)
     maze_generator(config.WIDTH, config.HEIGHT, grid)
 
     if config.PERFECT is False:
         imperfect_maze(config.WIDTH, config.HEIGHT, grid)
 
     return grid
-
-if __name__ == "__main__":
-#connect my part with this and remove the hardcoded config vars
-    config = parse_config()
-    grid = generate_new_maze(config)
-    display_maze(grid, config.WIDTH, config.HEIGHT)
-    create_output(config.ENTRY, config.EXIT, grid)
 

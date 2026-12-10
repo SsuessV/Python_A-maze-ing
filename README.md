@@ -19,12 +19,12 @@ This project was developed by:
 - Drucilla Calore (drcalore)
   - Designed and implemented the Cell class and maze data representation.
   - Implemented two-dimensional grid initialization.
-  - Developed the maze-generation algorithm and cell connectivity logic.
+  - Developed the maze-generation algorithms (Growing Tree and randomized Prim), BFS pathfinding algorithm and cell connectivity logic.
   - Implemented hexadecimal encoding and maze output generation.
   - Performed testing, debugging, and integration.
 
 - Su Jung Youn (suyoun)
-  - Implemented configuration file parsing, data type conversion, and input validation.
+  - Implemented configuration file parsing, data type conversion, and input validation using pydantic.
   - Worked on maze visualization and user interaction.
   - Integrated the configuration parser with the maze-generation logic.
   - Contributed to merging both parts into the final program.

@@ -2,6 +2,7 @@ from D_maze_output import create_output
 from D_maze_generator import generate_new_maze
 from S_visualization import display_maze, display_menu
 from S_config_parser import parse_config
+from pydantic import ValidationError
 
 
 def main():
@@ -37,9 +38,19 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+
+    except ValidationError as e:
+        print(f"Configuration error:")
+        for error in e.errors():
+            print(f"- {error['msg']}")
+
+    except ValueError as e:
+        print(f"Configuration error: {e}")
+
     except KeyboardInterrupt:
         print("\n============================")
         print("Program interrupted by user.")
+
     except EOFError:
         print("\n=================================")
         print("Input closed. Program terminated.")
