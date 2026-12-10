@@ -14,10 +14,8 @@ def string_to_dict(content: str) -> dict:
         if line.strip() == "":
             continue
 
-
         if line.strip().startswith("#"):
             continue
-
 
         if "=" not in line:
             raise ValueError(f"Invalid configuration line: {line}")
@@ -31,7 +29,7 @@ def string_to_dict(content: str) -> dict:
 
         if key in pairs:
             raise ValueError(f"Duplicate key: {key}")
-        
+
         pairs[key] = value
 
     return pairs
@@ -47,7 +45,7 @@ def convert_values(pairs: dict) -> dict:
             coordinates = value.split(",")
 
             if len(coordinates) != 2:
-                raise ValueError (f"{key} must contain exactly 2 coordinates.")
+                raise ValueError(f"{key} must contain exactly 2 coordinates.")
 
             converted_pairs[key] = tuple(coordinates)
 
@@ -68,10 +66,11 @@ def parse_config(filename: str) -> MazeConfig:
         print("Error: Configuration file not found.")
         sys.exit(1)
 
-    pairs= string_to_dict(content)
+    pairs = string_to_dict(content)
     config = convert_values(pairs)
 
     return MazeConfig(**config)
+
 
 if __name__ == "__main__":
 

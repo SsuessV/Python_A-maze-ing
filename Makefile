@@ -4,7 +4,7 @@ install: requirements.txt
 	pip install -r requirements.txt
 
 run:
-	python3 maze_generator.py
+	python3 a_maze_ing.py
 
 debug:
 	python3 -m pdb maze_generator.py

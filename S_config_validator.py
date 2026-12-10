@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field, model_validator, ConfigDict
 
 class MazeConfig(BaseModel):
 
-    model_config = ConfigDict(extra="allow") #check if i need to forbid, allow or ignore
+    model_config = ConfigDict(extra="allow")  # check if i need to forbid, allow or ignore
 
     WIDTH: int = Field(ge=1, le=100)
     HEIGHT: int = Field(ge=1, le=100)
@@ -21,7 +21,7 @@ class MazeConfig(BaseModel):
 
     OUTPUT_FILE: str = Field(
         min_length=1,
-        pattern=r"^[\w.-]+\.txt$")#talk about it with druci
+        pattern=r"^[\w.-]+\.txt$")  # talk about it with druci
 
     PERFECT: bool = False
 

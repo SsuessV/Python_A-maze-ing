@@ -1,1 +1,45 @@
-from maze_display import create_output
+from D_maze_output import create_output
+from D_maze_generator import generate_new_maze
+from S_visualization import display_maze, display_menu
+from S_config_parser import parse_config
+
+
+def main():
+
+    config = parse_config("config.txt")
+    width = config.WIDTH
+    height = config.HEIGHT
+
+    grid = generate_new_maze(config)
+
+    while True:
+        display_maze(grid, width, height)
+        user_choice = display_menu()
+
+        if user_choice == "1":
+            grid = generate_new_maze(config)
+
+        elif user_choice == "2":
+            # show/hide the shortest path
+            pass
+
+        elif user_choice == "3":
+            # change the wall color
+            pass
+
+        elif user_choice == "4":
+            break
+
+    print(".\n.\n.\nProgram terminated.")
+    create_output(config.ENTRY, config.EXIT, grid, config.OUTPUT_FILE)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\n============================")
+        print("Program interrupted by user.")
+    except EOFError:
+        print("\n=================================")
+        print("Input closed. Program terminated.")

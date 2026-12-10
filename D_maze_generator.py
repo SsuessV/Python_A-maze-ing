@@ -159,6 +159,65 @@ def imperfect_maze(width: int, height: int, grid: list[list[Cell]]) -> None:
         curr_col += 1
         curr_row = 0
 
+def forty_two(grid: list[list[Cell]]) -> None:
+    if height < 9 or width < 9:
+        print("[WARNING] The given dimensions are too small "
+              "to add the number '42' in the middle of the maze.")
+        return
+    start_row = int((height - 5) / 2)
+    start_col_four = int((width - 7) / 2)
+    start_col_two = start_col_four + 4
+    start_cell_four = grid[start_row][start_col_four]
+    start_cell_four.blocked = True
+    start_cell_two = grid[start_row][start_col_two]
+    start_cell_two.blocked = True
+    for cell in range(2):
+        next_row = start_row + 1
+        next_cell = grid[next_row][start_col_four]
+        next_cell.blocked = True
+        start_row = next_row
+    for cell in range(2):
+        next_col = start_col_four + 1
+        next_cell = grid[start_row][next_col]
+        next_cell.blocked = True
+        start_col_four = next_col
+    start_row = int((height - 5) / 2)
+    start_col_four = int((width - 7) / 2) + 2
+    start_cell_four = grid[start_row][start_col_four]
+    start_cell_four.blocked = True
+    for cell in range(4):
+        next_row = start_row + 1
+        next_cell = grid[next_row][start_col_four]
+        next_cell.blocked = True        
+        start_row = next_row
+    start_row = int((height - 5) / 2)
+    for cell in range(2):
+        next_col = start_col_two + 1
+        next_cell = grid[start_row][next_col]
+        next_cell.blocked = True
+        start_col_two = next_col
+    for cell in range(2):
+        next_row = start_row + 1
+        next_cell = grid[next_row][start_col_two]
+        next_cell.blocked = True
+        start_row = next_row
+    for cell in range(2):
+        next_col = start_col_two - 1
+        next_cell = grid[start_row][next_col]
+        next_cell.blocked = True
+        start_col_two = next_col
+    for cell in range(2):
+        next_row = start_row + 1
+        next_cell = grid[next_row][start_col_two]
+        next_cell.blocked = True        
+        start_row = next_row
+    for cell in range(2):
+        next_col = start_col_two + 1
+        next_cell = grid[start_row][next_col]
+        next_cell.blocked = True
+        start_col_two = next_col
+
+
 """
 def find_path(grid: list[list[Cell]], entry: tuple[int, int],
               exit_point: tuple[int, int]) -> dict:
@@ -202,16 +261,22 @@ def final_path(path_coords: dict, entry, exit_pointi, grid) -> list:
 """
 
 ##have to have the check so that the entry and exit are not inside the 42 after generating the 
-3 x3 area check 
+# 3 x 3 area check 
+
+def generate_new_maze(config) -> list[list[Cell]]:
+    grid = create_grid(config.WIDTH, config.HEIGHT)
+    forty_two(grid)
+    maze_generator(config.WIDTH, config.HEIGHT, grid)
+
+    if config.PERFECT is False:
+        imperfect_maze(config.WIDTH, config.HEIGHT, grid)
+
+    return grid
 
 if __name__ == "__main__":
 #connect my part with this and remove the hardcoded config vars
-    config = parse_
-    grid = create_grid(width, height)
-    forty_two(grid)
-    maze_generator(width, height, grid)
-    if perfect is False:
-        imperfect_maze(width, height, grid)
-    display_maze(grid, width, height)
-    create_output(entry, exit_point, grid)
+    config = parse_config()
+    grid = generate_new_maze(config)
+    display_maze(grid, config.WIDTH, config.HEIGHT)
+    create_output(config.ENTRY, config.EXIT, grid)
 
