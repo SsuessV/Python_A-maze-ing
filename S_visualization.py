@@ -1,31 +1,78 @@
 from D_maze_generator import Cell
 
+RESET = "\033[0m"
+BOLD = "\033[1m"
 
-def display_maze(grid: list[list[Cell]], width: int, height: int) -> None:
+WHITE = "\033[37m"
+PINK = "\033[38;2;244;167;185m"
+LAVENDER = "\033[38;2;200;162;200m"
+MINT = "\033[38;2;168;220;203m"
+BABY_BLUE = "\033[38;2;167;199;231m"
+PEACH = "\033[38;2;255;209;169m"
+YELLOW = "\033[38;2;246;231;168m"
+
+GREEN = "\033[38;2;152;210;170m"
+RED = "\033[38;2;235;153;153m"
+
+wall_colors = [WHITE, PINK, LAVENDER, MINT, BABY_BLUE, PEACH, YELLOW]
+
+
+def display_maze(grid: list[list[Cell]],
+                 width: int, height: int,
+                 wall_colors: str,
+                 entry: tuple[int, int],
+                 exit_point: tuple[int, int]) -> None:
+
     for row in range(height):
-        # Print north walls
-        top = ""
-        for col in range(width):
-            cell = grid[row][col]
-            top += "+---" if cell.north else "+   "
-        print(top + "+")
+        ceiling = wall_colors + "+" + RESET
+        pillar = ""
+        floor = wall_colors + "+" + RESET
 
-        # Print west/east walls
-        middle = ""
-        for col in range(width):
-            cell = grid[row][col]
-            middle += "|" if cell.west else " "
-            middle += "###" if cell.blocked else "   "
+        for col, cell in enumerate(grid[row]):
+            if cell.north:
+                ceiling += wall_colors + "---" + RESET
+            else:
+                ceiling += "   "
+            ceiling += wall_colors + "+" + RESET
 
-        middle += "|" if grid[row][width - 1].east else " "
-        print(middle)
+            if cell.west:
+                pillar += wall_colors + "|" + RESET
+            else:
+                pillar += " "
 
-    # Print bottom walls
-    bottom = ""
-    for col in range(width):
-        cell = grid[height - 1][col]
-        bottom += "+---" if cell.south else "+   "
-    print(bottom + "+")
+            entry_exit = display_ent_exit_point(col, row, entry, exit_point)
+
+            if entry_exit != "   ":
+                pillar += entry_exit
+            elif cell.blocked:
+                pillar += BOLD + LAVENDER + "###" + RESET
+            else:
+                pillar += "   "
+    
+            if cell.south:
+                floor += wall_colors + "---" + RESET
+            else:
+                floor += "   "
+            floor += wall_colors + "+" + RESET
+
+        if grid[row][width - 1].east:
+            pillar += wall_colors + "|" + RESET
+        else:
+            pillar += " "
+
+        print(ceiling)
+        print(pillar)
+
+        if row == height - 1:
+            print(floor)
+
+def display_ent_exit_point(col: int, row: int, entry: tuple[int, int], exit_point: tuple[int, int]) -> str:
+    if (col, row) == entry:
+        return BOLD + GREEN + " E " + RESET
+    elif (col, row) == exit_point:
+        return BOLD + RED + " X " + RESET
+
+    return "   "
 
 
 def display_menu() -> str:
@@ -39,6 +86,7 @@ def display_menu() -> str:
 
         if choice in ("1", "2", "3", "4"):
             return choice
+
         print("\n=====================================================")
         print("Invalid choice. Please enter a number between 1 and 4.")
 

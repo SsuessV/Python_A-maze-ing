@@ -154,6 +154,7 @@ def imperfect_maze(width: int, height: int, grid: list[list[Cell]]) -> None:
         curr_col += 1
         curr_row = 0
 
+
 def forty_two(grid: list[list[Cell]], width: int, height: int) -> None:
     if height < 9 or width < 9:
         print("[WARNING] The given dimensions are too small "
@@ -255,7 +256,7 @@ def final_path(path_coords: dict, entry, exit_pointi, grid) -> list:
     return path
 """
 
-##have to have the check so that the entry and exit are not inside the 42 after generating the 
+# have to have the check so that the entry and exit are not inside the 42 after generating the 
 # 3 x 3 area check 
 
 def generate_new_maze(config) -> list[list[Cell]]:

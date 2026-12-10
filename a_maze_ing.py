@@ -3,18 +3,21 @@ from D_maze_generator import generate_new_maze
 from S_visualization import display_maze, display_menu
 from S_config_parser import parse_config
 from pydantic import ValidationError
+from S_visualization import display_maze, display_menu, wall_colors
 
 
 def main():
-
+    color_index = 0
     config = parse_config("config.txt")
     width = config.WIDTH
     height = config.HEIGHT
+    entry = config.ENTRY
+    exit_point = config.EXIT
 
     grid = generate_new_maze(config)
 
     while True:
-        display_maze(grid, width, height)
+        display_maze(grid, width, height, wall_colors[color_index], entry, exit_point)
         user_choice = display_menu()
 
         if user_choice == "1":
@@ -25,8 +28,7 @@ def main():
             pass
 
         elif user_choice == "3":
-            # change the wall color
-            pass
+            color_index = (color_index + 1) % len(wall_colors)
 
         elif user_choice == "4":
             break
