@@ -26,6 +26,9 @@ def string_to_dict(content: str) -> dict:
         key = key.strip()
         value = value.strip()
 
+        if not key or not value:
+            raise ValueError(f"Empty key or value: {line}")
+
         if key in pairs:
             raise ValueError(f"Duplicate key: {key}")
         
@@ -35,13 +38,17 @@ def string_to_dict(content: str) -> dict:
 
 
 def convert_values(pairs: dict) -> dict:
-    """convert the values in dict pairs(string) to int"""
+    """convert coordinate strings into tuples."""
     converted_pairs = {}
 
     for key, value in pairs.items():
 
         if key in ("ENTRY", "EXIT"):
             coordinates = value.split(",")
+
+            if len(coordinates) != 2:
+                raise ValueError (f"{key} must contain exactly 2 coordinates.")
+
             converted_pairs[key] = tuple(coordinates)
 
         else:
@@ -73,7 +80,7 @@ if __name__ == "__main__":
         sys.exit(1)
 
     try:
-        config = parse_config(sys.argv[1])
+        parsed = parse_config(sys.argv[1])
 
     except ValidationError as e:
         print(f"Pydantic, invalid config error: {e}")

@@ -1,23 +1,29 @@
 from typing import Annotated
-from pydantic import BaseModel, Field, model_validator, ValidationError
+from pydantic import BaseModel, Field, model_validator, ConfigDict
 
 
 class MazeConfig(BaseModel):
+
+    model_config = ConfigDict(extra="allow") #check if i need to forbid, allow or ignore
+
     WIDTH: int = Field(ge=1, le=100)
     HEIGHT: int = Field(ge=1, le=100)
+
     ENTRY: tuple[
         Annotated[int, Field(ge=0)],
         Annotated[int, Field(ge=0)]
     ]
+
     EXIT: tuple[
         Annotated[int, Field(ge=0)],
         Annotated[int, Field(ge=0)]
     ]
+
     OUTPUT_FILE: str = Field(
         min_length=1,
-        pattern=r"^[\w.-]+\.txt$")
+        pattern=r"^[\w.-]+\.txt$")#talk about it with druci
 
-    PERFECT: bool = Field(default=False)
+    PERFECT: bool = False
 
     @model_validator(mode="after")
     def validate_maze(self) -> "MazeConfig":
