@@ -1,9 +1,8 @@
 from D_maze_output import create_output
 from D_maze_generator import generate_new_maze
-from S_visualization import display_maze, display_menu
+from S_visualization import display_maze, display_menu, wall_colors
 from S_config_parser import parse_config
 from pydantic import ValidationError
-from S_visualization import display_maze, display_menu, wall_colors
 
 
 def main():
@@ -17,7 +16,9 @@ def main():
     grid = generate_new_maze(config)
 
     while True:
-        display_maze(grid, width, height, wall_colors[color_index], entry, exit_point)
+        display_maze(grid, width, height,
+                     wall_colors[color_index],
+                     entry, exit_point)
         user_choice = display_menu()
 
         if user_choice == "1":
@@ -42,7 +43,7 @@ if __name__ == "__main__":
         main()
 
     except ValidationError as e:
-        print(f"Configuration error:")
+        print(f"Configuration error: {e}")
         for error in e.errors():
             print(f"- {error['msg']}")
 

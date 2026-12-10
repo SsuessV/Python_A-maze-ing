@@ -241,7 +241,7 @@ def find_path(grid: list[list[Cell]], entry: tuple[int, int],
                 previous.update({(next_row, next_col): (curr_row, curr_col)})
     return previous
 
-        
+
 def final_path(path_coords: dict, entry, exit_pointi, grid) -> list:
     path = []
     curr_cell = exit_point
@@ -256,8 +256,9 @@ def final_path(path_coords: dict, entry, exit_pointi, grid) -> list:
     return path
 """
 
-# have to have the check so that the entry and exit are not inside the 42 after generating the 
-# 3 x 3 area check 
+# have to have the check so that the entry and exit are not inside the 42 after generating the
+# 3 x 3 area check
+
 
 def generate_new_maze(config) -> list[list[Cell]]:
     grid = create_grid(config.WIDTH, config.HEIGHT)
@@ -269,4 +270,3 @@ def generate_new_maze(config) -> list[list[Cell]]:
         imperfect_maze(config.WIDTH, config.HEIGHT, grid)
 
     return grid
-

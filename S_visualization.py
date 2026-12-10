@@ -48,7 +48,7 @@ def display_maze(grid: list[list[Cell]],
                 pillar += BOLD + LAVENDER + "###" + RESET
             else:
                 pillar += "   "
-    
+
             if cell.south:
                 floor += wall_colors + "---" + RESET
             else:
@@ -66,7 +66,10 @@ def display_maze(grid: list[list[Cell]],
         if row == height - 1:
             print(floor)
 
-def display_ent_exit_point(col: int, row: int, entry: tuple[int, int], exit_point: tuple[int, int]) -> str:
+
+def display_ent_exit_point(col: int, row: int,
+                           entry: tuple[int, int],
+                           exit_point: tuple[int, int]) -> str:
     if (col, row) == entry:
         return BOLD + GREEN + " E " + RESET
     elif (col, row) == exit_point:
