@@ -1,4 +1,4 @@
-from D_maze_generator import Maze
+from D_maze_generator import MazeGenerator
 
 def create_output(entry, exit_point, grid, maze, output_file):
     hexa_list = []
