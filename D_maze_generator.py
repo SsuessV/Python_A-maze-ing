@@ -1,6 +1,5 @@
 import random
 
-
 class Cell:
     def __init__(self) -> None:
         self.north = True
@@ -26,7 +25,12 @@ class Cell:
         if self.west is True:
             total_value += value_west
         return format(total_value, "X")
-    
+
+
+class Maze:
+    def __init__(self) -> None:
+        self.path = ""
+
 
 def is_inside(width, height, row, col) -> bool:
     if row >= 0 and row < height and col >= 0 and col < width:
@@ -213,53 +217,10 @@ def dead_end_removal(width: int, height: int, grid: list[list[Cell]]):
                 wall_removal(curr_row, curr_col, next_row, next_col, grid)
         else:
             continue
-    
-"""
-def find_path(grid: list[list[Cell]], entry: tuple[int, int],
-              exit_point: tuple[int, int]) -> dict:
-    for row in grid:
-        for cell in row:
-            cell.visited = False
-    queue = []
-    curr_row,curr_col = entry
-    curr_cell = grid[curr_row][curr_col]
-    curr_cell.visited = True
-    queue.append(entry)
-    previous = {}
-    while queue != []:
-        curr_row,curr_col = queue[0]
-        if (curr_row, curr_col) == exit_point:
-            break
-        queue.pop(0)
-        neighbors = check_neighbors(curr_row, curr_col, grid)
-        for neighbor in neighbors:
-            next_row, next_col = neighbor
-            next_cell = grid[next_row][next_col]
-            if next_cell.visited is False:
-                next_cell.visited = True
-                queue.append((next_row, next_col))
-                previous.update({(next_row, next_col): (curr_row, curr_col)})
-    return previous
 
-
-def final_path(path_coords: dict, entry, exit_pointi, grid) -> list:
-    path = []
-    curr_cell = exit_point
-    while curr_cell != entry:
-        path.append(curr_cell)
-        curr_row, curr_col = curr_cell
-        cell = grid[curr_row][curr_col]
-        cell.path = True
-        curr_cell = path_coords[curr_cell]
-    path.append(entry)
-    path.reverse()
-    return path
-"""
 
 # have to have the check so that the entry and exit are not inside the 42 after generating the maze
 # 3 x 3 area check
-
-
 def generate_new_maze(config) -> list[list[Cell]]:
     grid = create_grid(config.WIDTH, config.HEIGHT)
 
