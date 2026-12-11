@@ -256,7 +256,7 @@ def final_path(path_coords: dict, entry, exit_pointi, grid) -> list:
     return path
 """
 
-# have to have the check so that the entry and exit are not inside the 42 after generating the
+# have to have the check so that the entry and exit are not inside the 42 after generating the maze
 # 3 x 3 area check
 
 
