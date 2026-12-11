@@ -44,8 +44,13 @@ def display_maze(grid: list[list[Cell]],
 
             if entry_exit != "   ":
                 pillar += entry_exit
+        
             elif cell.blocked:
                 pillar += BOLD + LAVENDER + "###" + RESET
+    
+            elif cell.path:
+                pillar += BOLD + PINK + "***" + RESET
+
             else:
                 pillar += "   "
 
@@ -77,6 +82,11 @@ def display_ent_exit_point(col: int, row: int,
         return BOLD + RED + " X " + RESET
 
     return "   "
+
+
+def display_path() -> None:
+    for row, col in path:
+        grid[row][col].path = True
 
 
 def display_menu() -> str:
