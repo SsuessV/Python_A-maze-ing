@@ -84,7 +84,9 @@ def display_ent_exit_point(col: int, row: int,
     return "   "
 
 
-def display_path() -> None:
+def display_path(grid: list[list[Cell]],
+                 path: list[tuple[int, int]]) -> None:
+
     for row, col in path:
         grid[row][col].path = True
 
