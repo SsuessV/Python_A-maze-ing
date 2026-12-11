@@ -1,13 +1,6 @@
 import random
 
 
-width = 20
-height = 20
-perfect = False
-entry = (0, 1)
-exit_point = (16, 4)
-
-
 class Cell:
     def __init__(self) -> None:
         self.north = True
@@ -158,46 +151,6 @@ def forty_two(grid: list[list[Cell]], width: int, height: int) -> None:
         start_col_two = next_col
 
 
-def imperfect_maze(width: int, height: int, grid: list[list[Cell]]) -> None:
-    curr_row, curr_col = (0, 0)
-    for row in grid:
-        for cell in row:
-            curr_cell = grid[curr_row][curr_col]
-            next_col = curr_col + 1
-            prev_col = curr_col - 1
-            if is_inside(width, height, curr_row, next_col) is True:
-                next_cell = grid[curr_row][next_col]
-            else: 
-                break
-            if (next_cell.blocked is False 
-                and curr_cell.blocked is False 
-                and curr_cell.east is True
-            ):
-                if random.random() < 0.50 and curr_cell.west is True:
-                    wall_removal(curr_row, curr_col, curr_row, next_col, grid)
-            curr_col = next_col
-        curr_row += 1
-        curr_col = 0
-    curr_row, curr_col = (0, 0)
-    for _ in range(width):
-        for _ in range(height):
-            curr_cell = grid[curr_row][curr_col]
-            next_row = curr_row + 1
-            if is_inside(width, height, next_row, curr_col) is True:
-                next_cell = grid[next_row][curr_col]
-            else: 
-                break
-            if (next_cell.blocked is False 
-                and curr_cell.blocked is False 
-                and curr_cell.south is True
-            ):
-                if random.random() < 0.50 and curr_cell.north is True:
-                    wall_removal(curr_row, curr_col, next_row, curr_col, grid)
-            curr_row = next_row
-        curr_col += 1
-        curr_row = 0
-
-
 def find_dead_end(row: int, col: int, grid: list[list[Cell]]) -> tuple[int, int] | None:
     wall_count = 0
     cell = grid[row][col]
@@ -261,24 +214,6 @@ def dead_end_removal(width: int, height: int, grid: list[list[Cell]]):
         else:
             continue
     
-
-def create_output(entry: tuple[int, int], exit_point: tuple[int, int],
-                  grid: list[list[Cell]]):
-    hexa_list = []
-    for row in grid:
-        hex_value = ""
-        for cell in row:
-            hex_value += cell.hex_output()
-        hex_value += "\n"
-        hexa_list.append(hex_value)
-    file_entry = f"\n{entry[0]},{entry[1]}\n"
-    file_exit = f"{exit_point[0]},{exit_point[1]}\n"
-    with open("maze.txt", "w") as file:
-        file.writelines(hexa_list)
-        file.write(file_entry)
-        file.write(file_exit)
-        
-
 """
 def find_path(grid: list[list[Cell]], entry: tuple[int, int],
               exit_point: tuple[int, int]) -> dict:
@@ -332,6 +267,6 @@ def generate_new_maze(config) -> list[list[Cell]]:
     maze_generator(config.WIDTH, config.HEIGHT, grid)
 
     if config.PERFECT is False:
-        imperfect_maze(config.WIDTH, config.HEIGHT, grid)
+        dead_end_removal(config.WIDTH, config.HEIGHT, grid)
 
     return grid
