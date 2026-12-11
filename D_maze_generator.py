@@ -8,6 +8,7 @@ class Cell:
         self.west = True
         self.visited = False
         self.blocked = False
+        self.path = False
 
     def hex_output(self) -> str:
         value_north = 1
