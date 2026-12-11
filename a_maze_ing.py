@@ -15,12 +15,12 @@ def main():
     perfect = config.PERFECT
     maze = MazeGenerator(width, height, perfect)
 
-    grid = maze.generate()
-    path = maze.solution(grid, entry, exit_point)
+    maze.generate()
+    maze.solution(entry, exit_point)
     show_path = False
 
     while True:
-        display_maze(grid, width, height,
+        display_maze(maze.grid, width, height,
                      wall_colors[color_index],
                      entry, exit_point)
         user_choice = display_menu()
@@ -39,7 +39,7 @@ def main():
             break
 
     print(".\n.\n.\nProgram terminated.")
-    create_output(config.ENTRY, config.EXIT, grid, maze, config.OUTPUT_FILE)
+    create_output(config.ENTRY, config.EXIT, maze, config.OUTPUT_FILE)
 
 
 if __name__ == "__main__":

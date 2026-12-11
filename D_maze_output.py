@@ -1,9 +1,9 @@
 from D_maze_generator import MazeGenerator
 
-def create_output(entry, exit_point, grid, maze, output_file):
+def create_output(entry, exit_point, maze, output_file):
     hexa_list = []
 
-    for row in grid:
+    for row in maze.grid:
         hex_value = ""
         for cell in row:
             hex_value += cell.hex_output()
