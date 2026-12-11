@@ -1,13 +1,5 @@
 import random
 
-
-width = 20
-height = 20
-perfect = False
-entry = (0, 1)
-exit_point = (16, 4)
-
-
 class Cell:
     def __init__(self) -> None:
         self.north = True
@@ -16,7 +8,6 @@ class Cell:
         self.west = True
         self.visited = False
         self.blocked = False
-        #self.path = False
 
     def hex_output(self) -> str:
         value_north = 1
@@ -33,7 +24,12 @@ class Cell:
         if self.west is True:
             total_value += value_west
         return format(total_value, "X")
-    
+
+
+class Maze:
+    def __init__(self) -> None:
+        self.path = ""
+
 
 def is_inside(width, height, row, col) -> bool:
     if row >= 0 and row < height and col >= 0 and col < width:
@@ -103,7 +99,7 @@ def maze_generator(width: int, height:int, grid: list[list[Cell]]) -> None:
             active.append((next_row, next_col))
 
 
-def forty_two(grid: list[list[Cell]]) -> None:
+def forty_two(grid: list[list[Cell]], width: int, height: int) -> None:
     if height < 9 or width < 9:
         print("[WARNING] The given dimensions are too small "
               "to add the number '42' in the middle of the maze.")
@@ -156,47 +152,6 @@ def forty_two(grid: list[list[Cell]]) -> None:
         next_cell = grid[start_row][next_col]
         next_cell.blocked = True
         start_col_two = next_col
-
-
-def imperfect_maze(width: int, height: int, grid: list[list[Cell]]) -> None:
-    curr_row, curr_col = (0, 0)
-    for row in grid:
-        for cell in row:
-            curr_cell = grid[curr_row][curr_col]
-            next_col = curr_col + 1
-            prev_col = curr_col - 1
-            if is_inside(width, height, curr_row, next_col) is True:
-                next_cell = grid[curr_row][next_col]
-            else: 
-                break
-            if (next_cell.blocked is False 
-                and curr_cell.blocked is False 
-                and curr_cell.east is True
-            ):
-                if random.random() < 0.50 and curr_cell.west is True:
-                    wall_removal(curr_row, curr_col, curr_row, next_col, grid)
-            curr_col = next_col
-        curr_row += 1
-        curr_col = 0
-    curr_row, curr_col = (0, 0)
-    for _ in range(width):
-        for _ in range(height):
-            curr_cell = grid[curr_row][curr_col]
-            next_row = curr_row + 1
-            if is_inside(width, height, next_row, curr_col) is True:
-                next_cell = grid[next_row][curr_col]
-            else: 
-                break
-            if (next_cell.blocked is False 
-                and curr_cell.blocked is False 
-                and curr_cell.south is True
-            ):
-                if random.random() < 0.50 and curr_cell.north is True:
-                    wall_removal(curr_row, curr_col, next_row, curr_col, grid)
-            curr_row = next_row
-        curr_col += 1
-        curr_row = 0
-
 
 def find_dead_end(row: int, col: int, grid: list[list[Cell]]) -> tuple[int, int] | None:
     wall_count = 0
@@ -260,66 +215,18 @@ def dead_end_removal(width: int, height: int, grid: list[list[Cell]]):
                 wall_removal(curr_row, curr_col, next_row, next_col, grid)
         else:
             continue
-    
 
-def create_output(entry: tuple[int, int], exit_point: tuple[int, int],
-                  grid: list[list[Cell]]):
-    hexa_list = []
-    for row in grid:
-        hex_value = ""
-        for cell in row:
-            hex_value += cell.hex_output()
-        hex_value += "\n"
-        hexa_list.append(hex_value)
-    file_entry = f"\n{entry[0]},{entry[1]}\n"
-    file_exit = f"{exit_point[0]},{exit_point[1]}\n"
-    with open("maze.txt", "w") as file:
-        file.writelines(hexa_list)
-        file.write(file_entry)
-        file.write(file_exit)
-        
-
-def find_path(grid: list[list[Cell]]) -> None:
+# have to have the check so that the entry and exit are not inside the 42 after generating the maze
+# 3 x 3 area check
 
 
+def generate_new_maze(config) -> list[list[Cell]]:
+    grid = create_grid(config.WIDTH, config.HEIGHT)
 
+    forty_two(grid, config.WIDTH, config.HEIGHT)
+    maze_generator(config.WIDTH, config.HEIGHT, grid)
 
+    if config.PERFECT is False:
+        dead_end_removal(config.WIDTH, config.HEIGHT, grid)
 
-
-#made by chatgpt for visualization
-def display_maze(grid: list[list[Cell]], width: int, height: int) -> None:
-    for row in range(height):
-        # Print north walls
-        top = ""
-        for col in range(width):
-            cell = grid[row][col]
-            top += "+---" if cell.north else "+   "
-        print(top + "+")
-
-        # Print west/east walls
-        middle = ""
-        for col in range(width):
-            cell = grid[row][col]
-            middle += "|" if cell.west else " "
-            middle += "###" if cell.blocked else "   "
-
-        middle += "|" if grid[row][width - 1].east else " "
-        print(middle)
-
-    # Print bottom walls
-    bottom = ""
-    for col in range(width):
-        cell = grid[height - 1][col]
-        bottom += "+---" if cell.south else "+   "
-    print(bottom + "+")
-
-
-if __name__ == "__main__":
-    grid = create_grid(width, height)
-    forty_two(grid)
-    maze_generator(width, height, grid)
-    if perfect is False:
-        imperfect_maze(width, height, grid)
-        dead_end_removal(width, height, grid)
-    display_maze(grid, width, height)
-    create_output(entry, exit_point, grid)
+    return grid

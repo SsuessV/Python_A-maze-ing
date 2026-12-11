@@ -16,26 +16,19 @@ The project focuses on algorithm design, object-oriented programming, file parsi
 
 This project was developed by:
 
-- Drucilla Tricia Calore (drcalore) its just what ai generated so edit the list as u go
-  - Implemented configuration file parsing and validation.
-  - Designed the `Cell` class and maze data representation.
-  - Implemented the two-dimensional grid initialization.
-  - Developed maze generation logic and cell connectivity.
+- Drucilla Calore (drcalore)
+  - Designed and implemented the Cell class and maze data representation.
+  - Implemented two-dimensional grid initialization.
+  - Developed the maze-generation algorithms (Growing Tree and randomized Prim), BFS pathfinding algorithm and cell connectivity logic.
   - Implemented hexadecimal encoding and maze output generation.
-  - Wrote README documentation with the help of AI.
   - Performed testing, debugging, and integration.
 
 - Su Jung Youn (suyoun)
-  - Implemented [responsibility].
-  - Developed [responsibility].
-  - Implemented [responsibility].
+  - Implemented configuration file parsing, data type conversion, and input validation using pydantic.
   - Worked on maze visualization and user interaction.
-  - Performed testing, debugging, and integration.
-  - Designed the `Cell` class and maze data representation.
-  - Implemented the two-dimensional grid initialization.
-  - Developed maze generation logic and cell connectivity.
-  - Implemented hexadecimal encoding and maze output generation.
-  - Wrote README documentation with the help of AI.
+  - Integrated the configuration parser with the maze-generation logic.
+  - Contributed to merging both parts into the final program.
+  - Wrote and maintained the README, Makefile, LICENSE documentation with AI assistance.
   - Performed testing, debugging, and integration.
 
 ---
@@ -44,25 +37,42 @@ This project was developed by:
 
 ### Compilation
 
-To install the required dependencies, run:
+**Install dependencies**  
+To install the required dependencies listed in requirements.txt, run:
 
 ```bash
 make install
 ```
 
-To run the project:
+**Run the project**  
+To execute the maze generator, run:
 
 ```bash
 make run
 ```
 
-To run code quality checks:
+**Debug the project**  
+To launch the Python debugger (pdb) and debug the maze generator, run:
+
+```bash
+make debug
+```
+
+**Run code quality checks**  
+To check code style using Flake8 and type consistency using Mypy, run:
 
 ```bash
 make lint
 ```
 
-To remove temporary files and Python caches:
+To run stricter code quality and type checks using Flake8 and Mypy's strict mode, run:
+
+```bash
+make lint-strict
+```
+
+**Clean generated files**  
+To remove Python cache directories (__pycache__) and the Mypy cache (.mypy_cache), run:
 
 ```bash
 make clean
@@ -73,7 +83,7 @@ make clean
 Run the maze generator by providing a configuration file:
 
 ```bash
-python3 a_maze_ing.py config.txt
+python3 maze_generator.py config.txt
 ```
 
 The program reads the configuration file, validates the parameters, generates the maze, calculates the shortest path, and writes the resulting maze to the specified output file.
@@ -151,6 +161,8 @@ The output also contains:
 - Python documentation on random numbers: https://docs.python.org/3/library/random.html
 - Python documentation on `collections.deque`: https://docs.python.org/3/library/collections.html
 - Tutorials and explanations about Depth-First Search (DFS), Breadth-First Search (BFS), and maze generation algorithms.
+- Growing Tree Algorithm: https://weblog.jamisbuck.org/2011/1/27/maze-generation-growing-tree-algorithm# 
+- Python module09 project from 42 curriculum for understanding pydantic library and its usage and syntax.
 - Assistance and discussions with other 42 students.
 
 ### AI Usage
@@ -193,7 +205,7 @@ The Growing Tree algorithm generates a maze by maintaining a list of active cell
 
 The way cells are selected from the active list influences the structure of the generated maze.
 
-#### 2. Randomized Prim's Algorithm**
+#### 2. Randomized Prim's Algorithm
 
 Randomized Prim's algorithm generates a maze using a frontier list containing unvisited cells adjacent to the visited area.
 
@@ -303,4 +315,6 @@ This project focuses on:
 
 ## License
 
-This project was developed as part of the 42 curriculum.
+This project is distributed under the MIT License, which permits reuse, modification, and redistribution, including commercial use, provided that the original copyright and license notices are retained.
+
+Refer to the LICENSE.md for the full license text.
