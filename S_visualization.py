@@ -76,9 +76,9 @@ def display_ent_exit_point(col: int, row: int,
                            entry: tuple[int, int],
                            exit_point: tuple[int, int]) -> str:
     """Displays entry(E) and exit(X)"""
-    if (row, col) == entry:
+    if (col, row) == entry:
         return BOLD + GREEN + " E " + RESET
-    elif (row, col) == exit_point:
+    elif (col, row) == exit_point:
         return BOLD + RED + " X " + RESET
 
     return "   "

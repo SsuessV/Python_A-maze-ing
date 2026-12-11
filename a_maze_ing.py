@@ -19,6 +19,7 @@ def main():
     path_coords = find_path(width, height, grid, entry, exit_point)
     shortest_path = final_path(path_coords, entry, exit_point, grid)
     maze.path = path_to_coords(shortest_path)
+    show_path = False
 
     while True:
         display_maze(grid, width, height,
@@ -30,7 +31,7 @@ def main():
             grid = generate_new_maze(config)
 
         elif user_choice == "2":
-            # show/hide the shortest path
+            show_path = not show_path
             pass
 
         elif user_choice == "3":
