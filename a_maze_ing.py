@@ -1,5 +1,6 @@
 from D_maze_output import create_output
-from D_maze_generator import generate_new_maze
+from D_maze_generator import Maze, generate_new_maze
+from D_maze_pathfinder import find_path, final_path, path_to_coords
 from S_visualization import display_maze, display_menu, wall_colors
 from S_config_parser import parse_config
 from pydantic import ValidationError
@@ -12,8 +13,12 @@ def main():
     height = config.HEIGHT
     entry = config.ENTRY
     exit_point = config.EXIT
+    maze = Maze()
 
     grid = generate_new_maze(config)
+    path_coords = find_path(width, height, grid, entry, exit_point)
+    shortest_path = final_path(path_coords, entry, exit_point, grid)
+    maze.path = path_to_coords(shortest_path)
 
     while True:
         display_maze(grid, width, height,
@@ -35,7 +40,7 @@ def main():
             break
 
     print(".\n.\n.\nProgram terminated.")
-    create_output(config.ENTRY, config.EXIT, grid, config.OUTPUT_FILE)
+    create_output(config.ENTRY, config.EXIT, grid, maze, config.OUTPUT_FILE)
 
 
 if __name__ == "__main__":
