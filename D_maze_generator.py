@@ -26,34 +26,22 @@ class Cell:
         if self.west is True:
             total_value += value_west
         return format(total_value, "X")
-
+    
 
 def is_inside(width, height, row, col) -> bool:
-    """checks if the coordinate I want to check is inside the maze"""
     if row >= 0 and row < height and col >= 0 and col < width:
         return True
     else:
         return False
 
 
-def create_grid(width: int, height: int) -> list[list[Cell]]:
-    grid = [[Cell() for column in range(width)] for rows in range(height)]
-    return grid
-
-
-def check_neighbors(width: int, height: int, row: int, 
+def check_neighbors(width:int, height: int, row: int, 
                     col: int, grid: list[list[Cell]]) -> list[tuple[int, int]]:
-    """checks the four neighbouring cells around a given cell 
-    and returns the coordinates of the neighbours that are
-    allowed to visit"""
     neighbors = []
-
     directions = [(0, -1), (0, +1), (-1, 0), (+1, 0)]
-
     for direction in directions:
         neighbor_row = row + direction[0]
         neighbor_col = col + direction[1]
-    
         if (
             is_inside(width, height, neighbor_row, neighbor_col) 
             and grid[neighbor_row][neighbor_col].visited is False
@@ -61,98 +49,51 @@ def check_neighbors(width: int, height: int, row: int,
         ):
             neighbor_cell = grid[neighbor_row][neighbor_col]
             neighbors.append((neighbor_row, neighbor_col))
-
     return neighbors
 
 
 def wall_removal(curr_row: int, curr_col: int, next_row: int,
                  next_col: int, grid: list[list[Cell]]) -> None:
-
     curr_cell = grid[curr_row][curr_col]
     next_cell = grid[next_row][next_col]
-
     if next_row < curr_row:
         curr_cell.north = False
         next_cell.south = False
-
     elif next_row > curr_row:
         curr_cell.south = False
-        next_cell.north = False
-
+        next_cell.north = False 
     elif next_col < curr_col:
         curr_cell.west = False
         next_cell.east = False
-
     elif next_col > curr_col:
         curr_cell.east = False
         next_cell.west = False
 
 
+def create_grid(width: int, height: int) -> list[list[Cell]]:
+    grid = [[Cell() for column in range(width)] for rows in range(height)]
+    return grid
+
+
 def maze_generator(width: int, height:int, grid: list[list[Cell]]) -> None:
-
     active = []
-
     curr_row = random.randrange(0, height)
     curr_col = random.randrange(0, width)
     active.append((curr_row, curr_col))
-
     curr_cell = grid[curr_row][curr_col]
     curr_cell.visited = True
-
     while active != []:
         curr_row, curr_col = active[-1]
         curr_cell = grid[curr_row][curr_col]
         neighbors = check_neighbors(width, height, curr_row, curr_col, grid)
-    
         if neighbors == []:
             active.pop()
-
         else:
             next_row, next_col = random.choice(neighbors)
             next_cell = grid[next_row][next_col]
             wall_removal(curr_row, curr_col, next_row, next_col, grid)
             next_cell.visited = True 
             active.append((next_row, next_col))
-
-
-def imperfect_maze(width: int, height: int, grid: list[list[Cell]]) -> None:
-    curr_row, curr_col = (0, 0)
-
-    for row in grid:
-        for cell in row:
-            curr_cell = grid[curr_row][curr_col]
-            next_col = curr_col + 1
-            if is_inside(width, height, curr_row, next_col) is True:
-                next_cell = grid[curr_row][next_col]
-            else: 
-                break
-            if (next_cell.blocked is False 
-                and curr_cell.blocked is False 
-                and curr_cell.east is True
-            ):
-                if random.random() < 0.30:
-                    wall_removal(curr_row, curr_col, curr_row, next_col, grid)
-            curr_col = next_col
-        curr_row += 1
-        curr_col = 0
-    curr_row, curr_col = (0, 0)
-    for _ in range(width):
-        for _ in range(height):
-            curr_cell = grid[curr_row][curr_col]
-            next_row = curr_row + 1
-            if is_inside(width, height, next_row, curr_col) is True:
-                next_cell = grid[next_row][curr_col]
-            else: 
-                break
-            if (next_cell.blocked is False 
-                and curr_cell.blocked is False 
-                and curr_cell.south is True
-            ):
-                if random.random() < 0.30:
-                    wall_removal(curr_row, curr_col, next_row, curr_col, grid)
-            curr_row = next_row
-        curr_col += 1
-        curr_row = 0
 
 
 def forty_two(grid: list[list[Cell]], width: int, height: int) -> None:
@@ -177,11 +118,7 @@ def forty_two(grid: list[list[Cell]], width: int, height: int) -> None:
         next_cell = grid[start_row][next_col]
         next_cell.blocked = True
         start_col_four = next_col
-    start_row = int((height - 5) / 2)
-    start_col_four = int((width - 7) / 2) + 2
-    start_cell_four = grid[start_row][start_col_four]
-    start_cell_four.blocked = True
-    for cell in range(4):
+    for cell in range(2):
         next_row = start_row + 1
         next_cell = grid[next_row][start_col_four]
         next_cell.blocked = True        
@@ -214,6 +151,69 @@ def forty_two(grid: list[list[Cell]], width: int, height: int) -> None:
         start_col_two = next_col
 
 
+def find_dead_end(row: int, col: int, grid: list[list[Cell]]) -> tuple[int, int] | None:
+    wall_count = 0
+    cell = grid[row][col]
+    if cell.blocked is True:
+        return None
+    if cell.north is True:
+        wall_count += 1
+    if cell.east is True:
+        wall_count += 1
+    if cell.south is True:
+        wall_count += 1
+    if cell.west is True:
+        wall_count += 1
+    if wall_count == 3:
+        return (row, col)
+    return None
+
+
+def check_dead_end_neighbors(width:int, height: int, row: int, 
+                    col: int, grid: list[list[Cell]]) -> list[tuple[int, int]]:
+    curr_cell = grid[row][col]
+    neighbors = check_neighbors(width, height, row, col, grid)
+    valid_neighbors = []
+    for neighbor in neighbors:
+        neighbor_row, neighbor_col = neighbor
+        wall_closed = False
+        if neighbor_row < row:
+            wall_closed = curr_cell.north
+        elif neighbor_row > row:
+            wall_closed = curr_cell.south
+        elif neighbor_col < col:
+            wall_closed = curr_cell.west
+        elif neighbor_col > col:
+            wall_closed = curr_cell.east
+        if wall_closed is True:
+            valid_neighbors.append(neighbor)
+    return valid_neighbors
+
+
+def dead_end_removal(width: int, height: int, grid: list[list[Cell]]):
+    dead_ends = []
+    curr_row = 0
+    for row in grid:
+        curr_col = 0
+        for cell in row:
+            if find_dead_end(curr_row, curr_col, grid) is not None:
+                dead_ends.append((curr_row, curr_col))
+            curr_col += 1
+        curr_row += 1
+    for row in grid:
+        for cell in row:
+            cell.visited = False
+    for cell in dead_ends:
+        curr_row, curr_col = cell
+        if find_dead_end(curr_row, curr_col, grid) is not None:
+            neighbors = check_dead_end_neighbors(width, height, curr_row, curr_col, grid)
+            if neighbors != []:
+                neighbor = random.choice(neighbors)
+                next_row, next_col = neighbor
+                wall_removal(curr_row, curr_col, next_row, next_col, grid)
+        else:
+            continue
+    
 """
 def find_path(grid: list[list[Cell]], entry: tuple[int, int],
               exit_point: tuple[int, int]) -> dict:
@@ -267,6 +267,6 @@ def generate_new_maze(config) -> list[list[Cell]]:
     maze_generator(config.WIDTH, config.HEIGHT, grid)
 
     if config.PERFECT is False:
-        imperfect_maze(config.WIDTH, config.HEIGHT, grid)
+        dead_end_removal(config.WIDTH, config.HEIGHT, grid)
 
     return grid

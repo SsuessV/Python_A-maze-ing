@@ -1,3 +1,5 @@
+maze_analyzer.py
+
 # Python cache files
 __pycache__/
 *.py[cod]
