@@ -40,7 +40,7 @@ class MazeGenerator:
         self.forty_two()
         self.maze_generator()
         if self.perfect is False:
-            self.dead_end_removal(grid)
+            self.dead_end_removal()
 
     def solution(self, entry: tuple[int, int], exit_point: tuple[int, int]) -> None:
         path_coords = self.find_path(entry, exit_point)
