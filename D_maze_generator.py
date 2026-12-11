@@ -9,7 +9,6 @@ class Cell:
         self.west = True
         self.visited = False
         self.blocked = False
-        #self.path = False
 
     def hex_output(self) -> str:
         value_north = 1
@@ -214,7 +213,7 @@ def dead_end_removal(width: int, height: int, grid: list[list[Cell]]):
         else:
             continue
     
-"""
+
 def find_path(grid: list[list[Cell]], entry: tuple[int, int],
               exit_point: tuple[int, int]) -> dict:
     for row in grid:
@@ -242,19 +241,32 @@ def find_path(grid: list[list[Cell]], entry: tuple[int, int],
     return previous
 
 
-def final_path(path_coords: dict, entry, exit_pointi, grid) -> list:
+def final_path(path_coords: dict, entry, exit_point, grid) -> list:
     path = []
     curr_cell = exit_point
     while curr_cell != entry:
         path.append(curr_cell)
         curr_row, curr_col = curr_cell
         cell = grid[curr_row][curr_col]
-        cell.path = True
         curr_cell = path_coords[curr_cell]
     path.append(entry)
     path.reverse()
     return path
-"""
+
+
+def path_to_coords(path: list[tuple[int, int]]) -> str:
+    final_path = ""
+    for i in range(len(path) - 1):
+        curr_row, curr_col = path[i]
+        next_row, next_col = path[i + 1] 
+        if next_row < curr_row:
+            final_path += "N"
+        if next_row > curr_row:
+            final_path += "S"
+        if next_col < curr_col:
+            final_path += "
+            if next_col > curr_col:
+    return final_path
 
 # have to have the check so that the entry and exit are not inside the 42 after generating the maze
 # 3 x 3 area check
