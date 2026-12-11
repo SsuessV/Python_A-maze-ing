@@ -1,4 +1,4 @@
-from D_maze_generator import MazeGenerator
+from mazegen.D_maze_generator import MazeGenerator
 from D_maze_output import create_output
 from S_visualization import display_maze, display_menu, wall_colors
 from S_config_parser import parse_config
