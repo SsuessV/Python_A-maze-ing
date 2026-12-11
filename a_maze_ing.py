@@ -26,7 +26,7 @@ def main():
         user_choice = display_menu()
 
         if user_choice == "1":
-            grid = generate_new_maze(config)
+            grid = maze.generate()
 
         elif user_choice == "2":
             show_path = not show_path
