@@ -12,7 +12,7 @@ def create_output(entry, exit_point, grid, output_file):
 
         file.writelines(hexa_list)
         file.write("\n")
-        file.write(str(entry))
+        file.write(f"{entry[0]},{entry[1]}")
         file.write("\n")
-        file.write(str(exit_point))
+        file.write(f"{exit_point[0]},{exit_point[1]}")
     print(f"Maze successfully saved to {output_file}")
