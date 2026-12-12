@@ -2,6 +2,7 @@ from D_maze_generator import Cell
 
 RESET = "\033[0m"
 BOLD = "\033[1m"
+CYAN = "\033[38;2;64;220;230m"
 
 WHITE = "\033[37m"
 PINK = "\033[38;2;244;167;185m"
@@ -21,7 +22,8 @@ def display_maze(grid: list[list[Cell]],
                  width: int, height: int,
                  wall_colors: str,
                  entry: tuple[int, int],
-                 exit_point: tuple[int, int]) -> None:
+                 exit_point: tuple[int, int],
+                 show_path: bool = False) -> None:
     """Displays the generated maze(consisting of ceiling, pillar, floor) in ANSI escape code"""
     for row in range(height):
         ceiling = wall_colors + "+" + RESET
@@ -40,7 +42,7 @@ def display_maze(grid: list[list[Cell]],
             else:
                 pillar += " "
 
-            entry_exit = display_ent_exit_point(col, row, entry, exit_point)
+            entry_exit = display_ent_exit_point(row, col, entry, exit_point)
 
             if entry_exit != "   ":
                 pillar += entry_exit
@@ -48,8 +50,8 @@ def display_maze(grid: list[list[Cell]],
             elif cell.blocked:
                 pillar += BOLD + LAVENDER + "###" + RESET
     
-            elif cell.path:
-                pillar += BOLD + PINK + "***" + RESET
+            elif show_path and cell.path:
+                pillar += BOLD + CYAN + " * " + RESET
 
             else:
                 pillar += "   "
@@ -72,15 +74,15 @@ def display_maze(grid: list[list[Cell]],
             print(floor)
 
 
-def display_ent_exit_point(col: int, row: int,
+def display_ent_exit_point(row: int, col: int,
                            entry: tuple[int, int],
                            exit_point: tuple[int, int]) -> str:
     """Displays entry(E) and exit(X)"""
 
-    if (col, row) == entry:
+    if (row, col) == entry:
         return BOLD + GREEN + " E " + RESET
 
-    elif (col, row) == exit_point:
+    elif (row, col) == exit_point:
         return BOLD + RED + " X " + RESET
 
     return "   "
