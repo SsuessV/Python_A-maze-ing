@@ -220,7 +220,7 @@ def dead_end_removal(width: int, height: int, grid: list[list[Cell]]):
 
 
 # have to have the check so that the entry and exit are not inside the 42 after generating the maze
-# 3 x 3 area check
+
 def generate_new_maze(config) -> list[list[Cell]]:
     grid = create_grid(config.WIDTH, config.HEIGHT)
 

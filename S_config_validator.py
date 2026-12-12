@@ -21,7 +21,7 @@ class MazeConfig(BaseModel):
 
     OUTPUT_FILE: str = Field(
         min_length=1,
-        pattern=r"^[\w.-]+\.txt$")  # talk about it with druci
+        pattern=r"^[\w.-]+\.txt$")
 
     PERFECT: bool = False
 
