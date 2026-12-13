@@ -26,5 +26,5 @@ def create_output(entry: tuple[int, int], exit_point: tuple[int, int],
         file.write(f"{entry[0]},{entry[1]}")
         file.write("\n")
         file.write(f"{exit_point[0]},{exit_point[1]}\n")
-        file.write(f"{maze.path}\n")
+        file.write(f"{maze.path_directions}\n")
     print(f"Maze successfully saved to {output_file}")
