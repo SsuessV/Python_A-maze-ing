@@ -25,6 +25,8 @@ class MazeConfig(BaseModel):
 
     PERFECT: bool = False
 
+    SEED: int | None = None
+
     @model_validator(mode="after")
     def validate_maze(self) -> "MazeConfig":
         """Validate maze coordinates and entry/exit positions."""

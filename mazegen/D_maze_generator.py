@@ -28,12 +28,14 @@ class Cell:
 
 
 class MazeGenerator:
-    def __init__(self, width: int, height: int, perfect: bool) -> None:
+    def __init__(self, width: int, height: int, perfect: bool, seed: int | None) -> None:
         self.width = width
         self.height = height
         self.perfect = perfect
+        self.seed = seed
         self.grid = []
         self.path = ""
+        self.rng = random.Random(seed)
 
     def generate(self) -> None:
         self.grid = self.create_grid()
@@ -90,8 +92,8 @@ class MazeGenerator:
 
     def maze_generator(self) -> None:
         active = []
-        curr_row = random.randrange(0, self.height)
-        curr_col = random.randrange(0, self.width)
+        curr_row = self.rng.randrange(0, self.height)
+        curr_col = self.rng.randrange(0, self.width)
         active.append((curr_row, curr_col))
         curr_cell = self.grid[curr_row][curr_col]
         curr_cell.visited = True
@@ -102,7 +104,7 @@ class MazeGenerator:
             if neighbors == []:
                 active.pop()
             else:
-                next_row, next_col = random.choice(neighbors)
+                next_row, next_col = self.rng.choice(neighbors)
                 next_cell = self.grid[next_row][next_col]
                 self.wall_removal(curr_row, curr_col, next_row, next_col)
                 next_cell.visited = True 
@@ -216,7 +218,7 @@ class MazeGenerator:
             if self.find_dead_end(curr_row, curr_col) is not None:
                 neighbors = self.check_dead_end_neighbors(curr_row, curr_col)
                 if neighbors != []:
-                    neighbor = random.choice(neighbors)
+                    neighbor = self.rng.choice(neighbors)
                     next_row, next_col = neighbor
                     self.wall_removal(curr_row, curr_col, next_row, next_col)
             else:
@@ -273,7 +275,6 @@ class MazeGenerator:
         while curr_cell != entry:
             path.append(curr_cell)
             curr_row, curr_col = curr_cell
-            cell = self.grid[curr_row][curr_col]
             curr_cell = path_coords[curr_cell]
         path.append(entry)
         path.reverse()

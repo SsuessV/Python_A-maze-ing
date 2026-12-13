@@ -13,7 +13,8 @@ def main():
     entry = config.ENTRY
     exit_point = config.EXIT
     perfect = config.PERFECT
-    maze = MazeGenerator(width, height, perfect)
+    seed = config.SEED
+    maze = MazeGenerator(width, height, perfect, seed)
 
     maze.generate()
     maze.solution(entry, exit_point)
