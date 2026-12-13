@@ -9,7 +9,7 @@ class MazeConfig(BaseModel):
     filename, and maze generation mode.
     """
 
-    model_config = ConfigDict(extra="allow")  # check if i need to forbid, allow or ignore
+    model_config = ConfigDict(extra="allow")
 
     WIDTH: int = Field(ge=1, le=100)
     HEIGHT: int = Field(ge=1, le=100)

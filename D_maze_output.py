@@ -1,5 +1,6 @@
 from mazegen import MazeGenerator
 
+
 def create_output(entry, exit_point, maze, output_file):
     """Writes the generated maze data into the specified output file.
 
@@ -24,5 +25,5 @@ def create_output(entry, exit_point, maze, output_file):
         file.write(f"{entry[0]},{entry[1]}")
         file.write("\n")
         file.write(f"{exit_point[0]},{exit_point[1]}\n")
-        file.write(f"{maze.path}\n")
+        file.write(f"{maze.path_directions}\n")
     print(f"Maze successfully saved to {output_file}")
