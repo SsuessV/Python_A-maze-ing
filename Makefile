@@ -4,10 +4,10 @@ install: requirements.txt
 	/opt/pyenv/versions/3.11.15/bin/python3 -m pip install --user -r requirements.txt
 
 run:
-	python3 a_maze_ing.py
+	python3 a_maze_ing.py config.txt
 
 debug:
-	python3 -m pdb maze_generator.py
+	python3 -m pdb a_maze_ing.py
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +

@@ -1,3 +1,4 @@
+import sys
 from mazegen import MazeGenerator
 from D_maze_output import create_output
 from S_visualization import (
@@ -22,7 +23,7 @@ def main() -> None:
     Finally, writes the maze information to the output file.
     """
     color_index = 0
-    config = parse_config("config.txt")
+    config = parse_config(sys.argv[1])
     width = config.WIDTH
     height = config.HEIGHT
     entry = config.ENTRY
