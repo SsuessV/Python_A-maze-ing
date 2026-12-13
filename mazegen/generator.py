@@ -72,7 +72,7 @@ class MazeGenerator:
         self.perfect = perfect
         self.seed = seed
         self.grid: list[list[Cell]] = []
-        self.path = ""
+        self.path: list[tuple[int, int]] = []
         self.rng = random.Random(seed)
 
     def generate(self) -> None:

@@ -47,10 +47,11 @@ def string_to_dict(content: str) -> dict[str, str]:
 
 
 def convert_values(pairs: dict) -> dict:
-    """Convert coordinate strings into tuples.
+    converted_pairs: dict[str, str | tuple[str, ...] | int | None] = {}
+    """Convert configuration values into their required data types.
 
-    Split ENTRY and EXIT values into two coordinate strings.
-    Remove surrounding whitespace from each coordinate.
+    Split ENTRY and EXIT values into coordinate tuples.
+    Convert SEED into an integer or None.
     Leave other configuration values unchanged.
 
     Args:
@@ -58,11 +59,11 @@ def convert_values(pairs: dict) -> dict:
 
     Returns:
         A dictionary with ENTRY and EXIT represented as tuples,
-        while other configuration values remain strings.
+        SEED as an integer or None, and other values as strings.
 
     Raises:
         ValueError: If ENTRY or EXIT does not contain exactly
-            two non-empty coordinates.
+            two coordinates, or if SEED cannot be converted to an integer.
     """
     converted_pairs = {}
 
