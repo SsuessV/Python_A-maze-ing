@@ -28,6 +28,7 @@ def main() -> None:
 
         if user_choice == "1":
             maze.generate()
+            maze.solution(entry, exit_point)
 
         elif user_choice == "2":
             show_path = not show_path
