@@ -117,6 +117,9 @@ PERFECT=True
 
 # Custom seed
 SEED=42
+
+Note: Only the configuration keys listed above are accepted.  
+Any additional or unsupported keys will be rejected during configuration validation.
 ```
 
 The configuration parameters are:

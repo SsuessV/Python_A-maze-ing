@@ -1,5 +1,5 @@
 from typing import Annotated
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, model_validator, ConfigDict
 
 
 class MazeConfig(BaseModel):
@@ -8,6 +8,8 @@ class MazeConfig(BaseModel):
     Validate maze dimensions, entry and exit coordinates, output
     filename, and maze generation mode.
     """
+
+    model_config = ConfigDict(extra="forbid")
 
     WIDTH: int = Field(ge=1, le=100)
     HEIGHT: int = Field(ge=1, le=100)
