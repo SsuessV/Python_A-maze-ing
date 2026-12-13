@@ -1,7 +1,7 @@
 .PHONY: install run debug clean lint lint-strict
 
 install: requirements.txt
-	/opt/pyenv/versions/3.11.15/bin/python3 -m pip install --user -r requirements.txt
+	python3 -m pip install -r requirements.txt
 
 run:
 	python3 a_maze_ing.py config.txt
