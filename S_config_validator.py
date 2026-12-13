@@ -3,6 +3,11 @@ from pydantic import BaseModel, Field, model_validator, ConfigDict
 
 
 class MazeConfig(BaseModel):
+    """Define and validate the maze configuration parameters.
+
+    Validate maze dimensions, entry and exit coordinates, output
+    filename, and maze generation mode.
+    """
 
     model_config = ConfigDict(extra="allow")  # check if i need to forbid, allow or ignore
 
@@ -27,7 +32,18 @@ class MazeConfig(BaseModel):
 
     @model_validator(mode="after")
     def validate_maze(self) -> "MazeConfig":
-        """Validate maze coordinates and entry/exit positions."""
+        """Validate maze coordinates and entry/exit positions.
+
+        Check that entry and exit coordinates are within the maze
+        boundaries and that they do not occupy the same position.
+
+        Returns:
+            The validated MazeConfig instance.
+
+        Raises:
+            ValueError: If entry or exit is outside the maze boundaries,
+                or if entry and exit occupy the same position.
+        """
 
         if self.ENTRY[0] >= self.HEIGHT:
             raise ValueError("Entry row is outside the maze.")

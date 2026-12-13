@@ -3,10 +3,21 @@ from S_config_validator import MazeConfig
 from pydantic import ValidationError
 
 
-def string_to_dict(content: str) -> dict:
-    """Convert configuration text into a dictionary.
+def string_to_dict(content: str) -> dict[str, str]:
+    """Parse configuration text into a dictionary.
 
-    The content is received as a single string from file.read().
+    Ignore blank lines and comments, then extract key-value pairs
+    separated by the first '=' character.
+
+    Args:
+        content: Configuration file content as a string.
+
+    Returns:
+        A dictionary containing the configuration keys and values.
+
+    Raises:
+        ValueError: If a line has invalid syntax, an empty key or
+            value, or a duplicate key.
     """
     pairs = {}
 
@@ -36,7 +47,23 @@ def string_to_dict(content: str) -> dict:
 
 
 def convert_values(pairs: dict) -> dict:
-    """convert coordinate strings into tuples."""
+    """Convert coordinate strings into tuples.
+
+    Split ENTRY and EXIT values into two coordinate strings.
+    Remove surrounding whitespace from each coordinate.
+    Leave other configuration values unchanged.
+
+    Args:
+        pairs: Dictionary containing configuration keys and values.
+
+    Returns:
+        A dictionary with ENTRY and EXIT represented as tuples,
+        while other configuration values remain strings.
+
+    Raises:
+        ValueError: If ENTRY or EXIT does not contain exactly
+            two non-empty coordinates.
+    """
     converted_pairs = {}
 
     for key, value in pairs.items():
@@ -56,7 +83,23 @@ def convert_values(pairs: dict) -> dict:
 
 
 def parse_config(filename: str) -> MazeConfig:
-    """Assemble all the above functions"""
+    """Read, parse, and validate a maze configuration file.
+
+    Read the specified file, convert its contents into a dictionary,
+    process coordinate values, and validate the configuration
+    using the MazeConfig Pydantic model.
+
+    Args:
+        filename: Path to the configuration file.
+
+    Returns:
+        A validated MazeConfig instance.
+
+    Raises:
+        SystemExit: If the configuration file cannot be found.
+        ValidationError: If configuration values fail Pydantic validation.
+        ValueError: If the configuration file contains invalid syntax.
+    """
 
     try:
         with open(filename, "r") as file:
