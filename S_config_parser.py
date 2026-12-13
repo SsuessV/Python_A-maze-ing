@@ -1,4 +1,5 @@
 import sys
+from typing import Any
 from S_config_validator import MazeConfig
 from pydantic import ValidationError
 
@@ -46,8 +47,7 @@ def string_to_dict(content: str) -> dict[str, str]:
     return pairs
 
 
-def convert_values(pairs: dict) -> dict:
-    converted_pairs: dict[str, str | tuple[str, ...] | int | None] = {}
+def convert_values(pairs: dict[str, str]) -> dict[str, Any]:
     """Convert configuration values into their required data types.
 
     Split ENTRY and EXIT values into coordinate tuples.
@@ -65,7 +65,7 @@ def convert_values(pairs: dict) -> dict:
         ValueError: If ENTRY or EXIT does not contain exactly
             two coordinates, or if SEED cannot be converted to an integer.
     """
-    converted_pairs = {}
+    converted_pairs: dict[str, Any] = {}
 
     for key, value in pairs.items():
 

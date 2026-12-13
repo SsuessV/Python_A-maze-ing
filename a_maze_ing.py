@@ -23,7 +23,7 @@ def main() -> None:
     Finally, writes the maze information to the output file.
     """
     color_index = 0
-    config = parse_config(sys.argv[1])
+    config = parse_config("config.txt")
     width = config.WIDTH
     height = config.HEIGHT
     entry = config.ENTRY
@@ -75,6 +75,8 @@ def main() -> None:
 
 if __name__ == "__main__":
     try:
+        if len(sys.argv) != 2:
+            raise ValueError("Usage: python a_maze_ing.py config_file.txt")
         main()
 
     except ValidationError as e:
