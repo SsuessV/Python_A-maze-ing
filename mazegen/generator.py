@@ -1,5 +1,6 @@
 import random
 
+
 class Cell:
     """initiates the cells that make up the maze's grid"""
     def __init__(self) -> None:
@@ -30,12 +31,13 @@ class Cell:
 
 class MazeGenerator:
     """initiates the maze"""
-    def __init__(self, width: int, height: int, perfect: bool, seed: int | None) -> None:
+    def __init__(self, width: int, height: int,
+                 perfect: bool, seed: int | None) -> None:
         self.width = width
         self.height = height
         self.perfect = perfect
         self.seed = seed
-        self.grid = []
+        self.grid: list[list[Cell]] = []
         self.path = ""
         self.rng = random.Random(seed)
 
@@ -47,7 +49,8 @@ class MazeGenerator:
         if self.perfect is False:
             self.dead_end_removal()
 
-    def solution(self, entry: tuple[int, int], exit_point: tuple[int, int]) -> None:
+    def solution(self, entry: tuple[int, int],
+                 exit_point: tuple[int, int]) -> None:
         """main method for finding the shortest path"""
         path_coords = self.find_path(entry, exit_point)
         shortest_path = self.final_path(path_coords, entry, exit_point)
@@ -61,22 +64,23 @@ class MazeGenerator:
             return False
 
     def check_neighbors(self, row: int, col: int) -> list[tuple[int, int]]:
-        """checks that the current's cell neighboring cells are not blocked, not already visited and within the maze's boundaries"""
+        """checks that the current's cell neighboring cells are
+        not blocked, not already visited and within the maze's boundaries"""
         neighbors = []
         directions = [(0, -1), (0, +1), (-1, 0), (+1, 0)]
         for direction in directions:
             neighbor_row = row + direction[0]
             neighbor_col = col + direction[1]
             if (
-                self.is_inside(neighbor_row, neighbor_col) 
+                self.is_inside(neighbor_row, neighbor_col)
                 and self.grid[neighbor_row][neighbor_col].visited is False
                 and self.grid[neighbor_row][neighbor_col].blocked is False
             ):
-                neighbor_cell = self.grid[neighbor_row][neighbor_col]
                 neighbors.append((neighbor_row, neighbor_col))
         return neighbors
 
-    def wall_removal(self, curr_row: int, curr_col: int, next_row: int, next_col: int) -> None:
+    def wall_removal(self, curr_row: int, curr_col: int,
+                     next_row: int, next_col: int) -> None:
         """removes the walls between two cells"""
         curr_cell = self.grid[curr_row][curr_col]
         next_cell = self.grid[next_row][next_col]
@@ -85,7 +89,7 @@ class MazeGenerator:
             next_cell.south = False
         elif next_row > curr_row:
             curr_cell.south = False
-            next_cell.north = False 
+            next_cell.north = False
         elif next_col < curr_col:
             curr_cell.west = False
             next_cell.east = False
@@ -95,7 +99,8 @@ class MazeGenerator:
 
     def create_grid(self) -> list[list[Cell]]:
         """creates the initial maze grid"""
-        grid = [[Cell() for column in range(self.width)] for rows in range(self.height)]
+        grid = [[Cell() for column in range(self.width)]
+                for rows in range(self.height)]
         return grid
 
     def maze_generator(self) -> None:
@@ -116,7 +121,7 @@ class MazeGenerator:
                 next_row, next_col = self.rng.choice(neighbors)
                 next_cell = self.grid[next_row][next_col]
                 self.wall_removal(curr_row, curr_col, next_row, next_col)
-                next_cell.visited = True 
+                next_cell.visited = True
                 active.append((next_row, next_col))
 
     def forty_two(self) -> None:
@@ -145,7 +150,7 @@ class MazeGenerator:
         for cell in range(2):
             next_row = start_row + 1
             next_cell = self.grid[next_row][start_col_four]
-            next_cell.blocked = True        
+            next_cell.blocked = True
             start_row = next_row
         start_row = int((self.height - 5) / 2)
         for cell in range(2):
@@ -166,7 +171,7 @@ class MazeGenerator:
         for cell in range(2):
             next_row = start_row + 1
             next_cell = self.grid[next_row][start_col_two]
-            next_cell.blocked = True        
+            next_cell.blocked = True
             start_row = next_row
         for cell in range(2):
             next_col = start_col_two + 1
@@ -192,8 +197,10 @@ class MazeGenerator:
             return (row, col)
         return None
 
-    def check_dead_end_neighbors(self, row: int, col: int) -> list[tuple[int, int]]:
-        """finds neighboring cells connected to the current cell by closed walls"""
+    def check_dead_end_neighbors(self, row: int,
+                                 col: int) -> list[tuple[int, int]]:
+        """finds neighboring cells connected
+        to the current cell by closed walls"""
         curr_cell = self.grid[row][col]
         neighbors = self.check_neighbors(row, col)
         valid_neighbors = []
@@ -212,7 +219,7 @@ class MazeGenerator:
                 valid_neighbors.append(neighbor)
         return valid_neighbors
 
-    def dead_end_removal(self):
+    def dead_end_removal(self) -> None:
         """removes dead ends for imperfect maze"""
         dead_ends = []
         curr_row = 0
@@ -226,8 +233,7 @@ class MazeGenerator:
         for row in self.grid:
             for cell in row:
                 cell.visited = False
-        for cell in dead_ends:
-            curr_row, curr_col = cell
+        for curr_row, curr_col in dead_ends:
             if self.find_dead_end(curr_row, curr_col) is not None:
                 neighbors = self.check_dead_end_neighbors(curr_row, curr_col)
                 if neighbors != []:
@@ -237,7 +243,8 @@ class MazeGenerator:
             else:
                 continue
 
-    def check_open_neighbors(self, row: int, col: int) -> list[tuple[int, int]]:
+    def check_open_neighbors(self, row: int,
+                             col: int) -> list[tuple[int, int]]:
         """checks the current cell's neighbors open walls"""
         curr_cell = self.grid[row][col]
         neighbors = self.check_neighbors(row, col)
@@ -257,19 +264,22 @@ class MazeGenerator:
                 valid_neighbors.append(neighbor)
         return valid_neighbors
 
-    def find_path(self, entry: tuple[int, int], exit_point: tuple[int, int]) -> dict:
+    def find_path(self,
+                  entry: tuple[int, int],
+                  exit_point: tuple[int, int]
+                  ) -> dict[tuple[int, int], tuple[int, int]]:
         """BFS algorithm for pathfinding"""
         for row in self.grid:
             for cell in row:
                 cell.visited = False
         queue = []
-        curr_row,curr_col = entry
+        curr_row, curr_col = entry
         curr_cell = self.grid[curr_row][curr_col]
         curr_cell.visited = True
         queue.append(entry)
         previous = {}
         while queue != []:
-            curr_row,curr_col = queue[0]
+            curr_row, curr_col = queue[0]
             if (curr_row, curr_col) == exit_point:
                 break
             queue.pop(0)
@@ -280,10 +290,13 @@ class MazeGenerator:
                 if next_cell.visited is False:
                     next_cell.visited = True
                     queue.append((next_row, next_col))
-                    previous.update({(next_row, next_col): (curr_row, curr_col)})
+                    previous.update({(next_row, next_col):
+                                     (curr_row, curr_col)})
         return previous
 
-    def final_path(self, path_coords: dict, entry, exit_point) -> list:
+    def final_path(self, path_coords: dict[tuple[int, int], tuple[int, int]],
+                   entry: tuple[int, int],
+                   exit_point: tuple[int, int]) -> list[tuple[int, int]]:
         """returns the final shortest path"""
         path = []
         curr_cell = exit_point
