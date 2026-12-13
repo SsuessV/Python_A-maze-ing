@@ -22,7 +22,8 @@ def display_maze(grid: list[list[Cell]],
                  wall_colors: str,
                  entry: tuple[int, int],
                  exit_point: tuple[int, int]) -> None:
-    """Displays the generated maze(consisting of ceiling, pillar, floor) in ANSI escape code"""
+    """Displays the generated maze(consisting of ceiling,
+    pillar, floor) in ANSI escape code"""
     for row in range(height):
         ceiling = wall_colors + "+" + RESET
         pillar = ""
@@ -44,10 +45,10 @@ def display_maze(grid: list[list[Cell]],
 
             if entry_exit != "   ":
                 pillar += entry_exit
-        
+
             elif cell.blocked:
                 pillar += BOLD + LAVENDER + "###" + RESET
-    
+
             elif cell.path:
                 pillar += BOLD + PINK + "***" + RESET
 

@@ -5,7 +5,7 @@ from S_config_parser import parse_config
 from pydantic import ValidationError
 
 
-def main():
+def main() -> None:
     color_index = 0
     config = parse_config("config.txt")
     width = config.WIDTH
@@ -27,7 +27,7 @@ def main():
         user_choice = display_menu()
 
         if user_choice == "1":
-            grid = maze.generate()
+            maze.generate()
 
         elif user_choice == "2":
             show_path = not show_path
