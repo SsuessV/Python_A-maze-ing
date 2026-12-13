@@ -1,7 +1,14 @@
 from mazegen import MazeGenerator
 
 def create_output(entry, exit_point, maze, output_file):
-    """outputs the maze's data into the user's chosen file"""
+    """Writes the generated maze data into the specified output file.
+
+    Args:
+        entry: Starting position of the maze as (row, column).
+        exit_point: Ending position of the maze as (row, column).
+        maze: Generated MazeGenerator object containing the grid and path.
+        output_file: Name or path of the file where the maze will be saved.
+    """
     hexa_list = []
 
     for row in maze.grid:

@@ -6,6 +6,16 @@ from pydantic import ValidationError
 
 
 def main() -> None:
+    """Runs the maze program.
+
+    Reads the configuration file, creates and generates a maze,
+    calculates the shortest path, and displays the maze.
+
+    Allows the user to regenerate the maze, show or hide the
+    shortest path, change wall colors, or quit the program.
+
+    Finally, writes the maze information to the output file.
+    """
     color_index = 0
     config = parse_config("config.txt")
     width = config.WIDTH
