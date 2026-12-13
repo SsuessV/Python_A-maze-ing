@@ -19,7 +19,7 @@ This project was developed by:
 - Drucilla Calore (drcalore)
   - Designed and implemented the Cell class and maze data representation.
   - Implemented two-dimensional grid initialization.
-  - Developed the maze-generation algorithms (Growing Tree and randomized Prim), BFS pathfinding algorithm and cell connectivity logic.
+  - Developed the maze-generation algorithms (Growing Tree), BFS pathfinding algorithm and cell connectivity logic.
   - Implemented hexadecimal encoding and maze output generation.
   - Performed testing, debugging, and integration.
 
@@ -114,6 +114,9 @@ OUTPUT_FILE=maze.txt
 
 # Generation mode
 PERFECT=True
+
+# Custom seed
+SEED=42
 ```
 
 The configuration parameters are:
@@ -126,6 +129,7 @@ The configuration parameters are:
 | EXIT | Ending coordinates | 9,7 |
 | OUTPUT_FILE | Name of the output file | maze.txt |
 | PERFECT | Determines whether the maze is perfect | True |
+| SEED | allows a maze to be reproduced | 42 |
 
 The parser reads the configuration file and converts the values into the appropriate Python data types.
 
@@ -133,6 +137,7 @@ For example:
 - `WIDTH` and `HEIGHT` are converted into integers.
 - `ENTRY` and `EXIT` are converted into coordinate tuples.
 - `PERFECT` is converted into a boolean.
+- `SEED` is converted into an integer.
 
 The parser also validates the configuration to ensure that the required parameters are present and that the provided values are valid.
 
@@ -185,11 +190,9 @@ All AI-generated suggestions were reviewed and adapted by the authors. The final
 
 ## Algorithm and Data Structure Choices
 
-### Maze Generation Algorithms
+### Maze Generation Algorithm
 
-We are implementing two maze generation algorithms: **Growing Tree** and **Randomized Prim's**.
-
-#### 1. Growing Tree Algorithm
+We are implementing one maze generation algorithm: **Growing Tree**.
 
 The Growing Tree algorithm generates a maze by maintaining a list of active cells.
 
@@ -204,22 +207,6 @@ The Growing Tree algorithm generates a maze by maintaining a list of active cell
 9. Repeat until the active list is empty.
 
 The way cells are selected from the active list influences the structure of the generated maze.
-
-#### 2. Randomized Prim's Algorithm
-
-Randomized Prim's algorithm generates a maze using a frontier list containing unvisited cells adjacent to the visited area.
-
-1. Start with the entry cell and mark it as visited.
-2. Add its unvisited neighbors to the frontier list.
-3. Randomly select a cell from the frontier list.
-4. Find its already visited neighbors.
-5. Randomly choose one of those visited neighbors.
-6. Open the wall between the selected cell and the chosen neighbor.
-7. Mark the selected cell as visited.
-8. Add its unvisited neighbors to the frontier list.
-9. Repeat until the frontier list is empty.
-
-This algorithm expands the maze from the visited area by connecting frontier cells to already visited cells.
 
 ### Perfect and Non-Perfect Mazes
 
@@ -236,17 +223,17 @@ The `PERFECT` configuration parameter determines which type of maze is generated
 
 **Breadth-First Search (BFS)**
 
-BFS is used to find the shortest path between the entry and exit cells.
+The Breadth-First Search (BFS) algorithm finds the shortest path through a maze by exploring accessible neighboring cells level by level.
 
-Because every movement between neighbouring cells has the same cost, BFS guarantees the shortest path in terms of the number of cell transitions.
-
-The algorithm:
-1. Starts at the entry cell.
-2. Explores all accessible neighbouring cells.
-3. Uses a queue to process cells in the order they are discovered.
-4. Records the predecessor of each visited cell.
-5. Stops when the exit is reached.
-6. Reconstructs the shortest path by following the recorded predecessors.
+1. Start at the entry cell and mark it as visited.
+2. Add the entry cell to a queue.
+3. Remove the first cell from the queue.
+4. Find its accessible neighboring cells (open walls only).
+5. For each unvisited neighbor, mark it as visited.
+6. Add the neighbor to the queue and store its predecessor.
+7. Repeat until the exit is reached or the queue is empty.
+8. Trace backwards from the exit using the predecessor dictionary.
+9. Reverse the resulting path to obtain the shortest route from entry to exit.
 
 ### Data Structures
 
@@ -274,10 +261,6 @@ Using a class allows each cell to maintain its own independent state and makes t
 
 The Growing Tree algorithm uses an active list to keep track of cells that can still be expanded.
 
-**Frontier List**
-
-Randomized Prim's algorithm uses a frontier list to store unvisited cells adjacent to the visited area.
-
 **Queue**
 
 A queue is used during BFS to process cells in first-in, first-out order.
@@ -291,6 +274,63 @@ Each cell's four wall states are encoded into four bits.
 The resulting binary value is converted into a hexadecimal character.
 
 Four bits provide 16 possible combinations, meaning one hexadecimal character is sufficient to represent all possible wall configurations of a cell.
+
+---
+
+## Maze Generator Package (`mazegen`)
+
+`mazegen` is a reusable Python package for generating customizable mazes. It allows developers to create customizable mazes by specifying their dimensions and whether the maze should be perfect (one possible path) or imperfect (several possible paths).
+
+## Features
+
+- **Maze Generation:** Creates perfect or imperfect mazes using the Growing Tree algorithm.
+- **Cell Structure:** Represents the maze as a grid of `Cell` objects with wall and state attributes.
+- **Hexadecimal Output:** Converts cell wall configurations into hexadecimal characters.
+- **Pathfinding:** Uses Breadth-First Search (BFS) to calculate the shortest path between an entry and an exit.
+- **42 Generation:** Places the number 42 at the center of sufficiently large mazes.
+
+## Installation
+
+Install the package using pip:
+
+```bash
+pip install mazegen-generator
+```
+
+Alternatively, install from a locally built wheel:
+
+```bash
+pip install ./mazegen-generator-1.0.0-py3-none-any.whl
+```
+
+## Usage
+
+Import the `MazeGenerator` class:
+
+```python
+from mazegen import MazeGenerator
+```
+
+Create and generate a maze by specifying its width, height, and generation mode:
+
+```python
+maze = MazeGenerator(10, 10, True)
+
+maze.generate()
+```
+
+Calculate the shortest path by providing entry and exit coordinates:
+
+```python
+entry = (0, 1)
+exit_point = (9, 8)
+
+maze.solution(entry, exit_point)
+
+print(maze.path)
+```
+
+Access the generated maze through `maze.grid` and its solution through `maze.path`.
 
 ---
 

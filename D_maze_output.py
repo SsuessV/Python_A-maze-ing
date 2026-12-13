@@ -1,6 +1,7 @@
-from mazegen.D_maze_generator import MazeGenerator
+from mazegen import MazeGenerator
 
 def create_output(entry, exit_point, maze, output_file):
+    """outputs the maze's data into the user's chosen file"""
     hexa_list = []
 
     for row in maze.grid:

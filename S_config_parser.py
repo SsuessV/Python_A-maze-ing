@@ -76,6 +76,12 @@ def convert_values(pairs: dict) -> dict:
 
             converted_pairs[key] = tuple(coordinates)
 
+        elif key == "SEED":
+            if value == "None":
+                converted_pairs[key] = None
+            else:
+                converted_pairs[key] = int(value)
+
         else:
             converted_pairs[key] = value
 

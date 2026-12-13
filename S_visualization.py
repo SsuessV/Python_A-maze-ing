@@ -1,4 +1,4 @@
-from mazegen.D_maze_generator import Cell
+from mazegen.generator import Cell
 
 RESET = "\033[0m"
 BOLD = "\033[1m"
