@@ -13,9 +13,6 @@ env/
 # Type checking
 .mypy_cache/
 
-# Linting
-.ruff_cache/
-.flake8_cache/
 
 # IDE / editors
 .vscode/

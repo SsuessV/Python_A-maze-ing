@@ -3,6 +3,11 @@ from pydantic import BaseModel, Field, model_validator, ConfigDict
 
 
 class MazeConfig(BaseModel):
+    """Define and validate the maze configuration parameters.
+
+    Validate maze dimensions, entry and exit coordinates, output
+    filename, and maze generation mode.
+    """
 
     model_config = ConfigDict(extra="allow")  # check if i need to forbid, allow or ignore
 
@@ -21,25 +26,36 @@ class MazeConfig(BaseModel):
 
     OUTPUT_FILE: str = Field(
         min_length=1,
-        pattern=r"^[\w.-]+\.txt$")  # talk about it with druci
+        pattern=r"^[\w.-]+\.txt$")
 
     PERFECT: bool = False
 
     @model_validator(mode="after")
     def validate_maze(self) -> "MazeConfig":
-        """Validate maze coordinates and entry/exit positions."""
+        """Validate maze coordinates and entry/exit positions.
 
-        if self.ENTRY[0] >= self.WIDTH:
-            raise ValueError("Entry X coordinate is outside the maze.")
+        Check that entry and exit coordinates are within the maze
+        boundaries and that they do not occupy the same position.
 
-        if self.ENTRY[1] >= self.HEIGHT:
-            raise ValueError("Entry Y coordinate is outside the maze.")
+        Returns:
+            The validated MazeConfig instance.
 
-        if self.EXIT[0] >= self.WIDTH:
-            raise ValueError("Exit X coordinate is outside the maze.")
+        Raises:
+            ValueError: If entry or exit is outside the maze boundaries,
+                or if entry and exit occupy the same position.
+        """
 
-        if self.EXIT[1] >= self.HEIGHT:
-            raise ValueError("Exit Y coordinate is outside the maze.")
+        if self.ENTRY[0] >= self.HEIGHT:
+            raise ValueError("Entry row is outside the maze.")
+
+        if self.ENTRY[1] >= self.WIDTH:
+            raise ValueError("Entry column is outside the maze.")
+
+        if self.EXIT[0] >= self.HEIGHT:
+            raise ValueError("Exit row is outside the maze.")
+
+        if self.EXIT[1] >= self.WIDTH:
+            raise ValueError("Exit column is outside the maze.")
 
         if self.ENTRY == self.EXIT:
             raise ValueError("Entry and exit cannot be the same.")
