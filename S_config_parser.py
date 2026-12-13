@@ -1,4 +1,5 @@
 import sys
+from mazegen.generator import Cell, MazeGenerator
 from S_config_validator import MazeConfig
 from pydantic import ValidationError
 

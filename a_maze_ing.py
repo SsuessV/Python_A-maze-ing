@@ -27,8 +27,19 @@ def main() -> None:
     maze = MazeGenerator(width, height, perfect, seed)
 
     maze.generate()
-    maze.solution(entry, exit_point)
-    display_path(maze.grid, maze.path)
+    start_row, start_col = entry
+    end_row, end_col = exit_point
+    start_cell = maze.grid[start_row][start_col]
+    end_cell = maze.grid[end_row][end_col]
+    if start_cell.blocked is True:
+        raise Exception(f"The entry chosen is blocked - reason: 42 symbol\n"
+                        "Pick other entry coordinates.")
+    if end_cell.blocked is True:
+        raise Exception(f"The exit chosen is blocked - reason: 42 symbol\n"
+                        "Pick other exit coordinates.")
+    else:
+        maze.solution(entry, exit_point)
+        display_path(maze.grid, maze.path)
 
     show_path = False
 
@@ -75,3 +86,6 @@ if __name__ == "__main__":
     except EOFError:
         print("\n=================================")
         print("Input closed. Program terminated.")
+
+    except Exception as e:
+        print(e)
