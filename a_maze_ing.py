@@ -1,6 +1,11 @@
 from mazegen import MazeGenerator
 from D_maze_output import create_output
-from S_visualization import display_maze, display_menu, wall_colors, display_path
+from S_visualization import (
+                            display_maze,
+                            display_menu,
+                            wall_colors,
+                            display_path
+                            )
 from S_config_parser import parse_config
 from pydantic import ValidationError
 
@@ -66,7 +71,7 @@ if __name__ == "__main__":
             print(f"- {error['msg']}")
 
     except ValueError as e:
-        raise e
+        print(f"Configuration error: {e}")
 
     except KeyboardInterrupt:
         print("\n============================")

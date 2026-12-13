@@ -1,7 +1,4 @@
-from mazegen import MazeGenerator
-
-
-def create_output(entry, exit_point, maze, output_file):
+def create_output(entry, exit_point, maze, output_file) -> None:
     """Writes the generated maze data into the specified output file.
 
     Args:

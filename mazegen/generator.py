@@ -3,7 +3,7 @@ import random
 
 class Cell:
     """Represents a single cell in the maze.
-    
+
         Attributes:
             north: Whether the northern wall is closed.
             east: Whether the eastern wall is closed.
@@ -25,7 +25,7 @@ class Cell:
 
     def hex_output(self) -> str:
         """Converts the cell's wall configuration into a hexadecimal value.
-        
+
         Returns:
             The hexadecimal representation of the cell's four walls.
         """
@@ -99,7 +99,6 @@ class MazeGenerator:
         shortest_path = self.final_path(path_coords, entry, exit_point)
         self.path = shortest_path
         self.path_directions = self.path_to_coords(shortest_path)
-
 
     def is_inside(self, row: int, col: int) -> bool:
         """Checks whether a position is within the maze boundaries.

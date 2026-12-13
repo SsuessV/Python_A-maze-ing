@@ -63,10 +63,10 @@ def display_maze(grid: list[list[Cell]],
 
             if entry_exit != "   ":
                 pillar += entry_exit
-        
+
             elif cell.blocked:
                 pillar += BOLD + LAVENDER + "###" + RESET
-    
+
             elif show_path and cell.path:
                 pillar += BOLD + CYAN + " * " + RESET
 
