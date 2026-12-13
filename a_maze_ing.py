@@ -1,6 +1,6 @@
 from mazegen import MazeGenerator
 from D_maze_output import create_output
-from S_visualization import display_maze, display_menu, wall_colors
+from S_visualization import display_maze, display_menu, wall_colors, display_path
 from S_config_parser import parse_config
 from pydantic import ValidationError
 
@@ -18,21 +18,23 @@ def main() -> None:
 
     maze.generate()
     maze.solution(entry, exit_point)
+    display_path(maze.grid, maze.path)
+
     show_path = False
 
     while True:
         display_maze(maze.grid, width, height,
                      wall_colors[color_index],
-                     entry, exit_point)
+                     entry, exit_point, show_path)
         user_choice = display_menu()
 
         if user_choice == "1":
             maze.generate()
             maze.solution(entry, exit_point)
+            display_path(maze.grid, maze.path)
 
         elif user_choice == "2":
             show_path = not show_path
-            pass
 
         elif user_choice == "3":
             color_index = (color_index + 1) % len(wall_colors)
@@ -54,7 +56,7 @@ if __name__ == "__main__":
             print(f"- {error['msg']}")
 
     except ValueError as e:
-        print(f"Configuration error: {e}")
+        raise e
 
     except KeyboardInterrupt:
         print("\n============================")

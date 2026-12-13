@@ -54,7 +54,9 @@ class MazeGenerator:
         """main method for finding the shortest path"""
         path_coords = self.find_path(entry, exit_point)
         shortest_path = self.final_path(path_coords, entry, exit_point)
-        self.path = self.path_to_coords(shortest_path)
+        self.path = shortest_path
+        self.path_directions = self.path_to_coords(shortest_path)
+
 
     def is_inside(self, row: int, col: int) -> bool:
         """checks that the current cells is withing the maze's boundaries"""
